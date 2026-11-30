@@ -33,13 +33,12 @@ export function SignInShell({
         </Link>
         {headerEnd}
       </header>
-      <main className="flex flex-1 animate-in items-center justify-center px-6 py-8 duration-700 fade-in slide-in-from-bottom-3 motion-reduce:animate-none">
+      <main className="flex flex-1 animate-in flex-col items-center justify-center px-6 py-8 duration-700 fade-in slide-in-from-bottom-3 motion-reduce:animate-none">
         {children}
+        {footer && <div className="mt-6">{footer}</div>}
       </main>
       {/* Balances the header height so centred content stays optically centred. */}
-      <footer className="flex min-h-12 items-end justify-center px-6 pb-8">
-        {footer}
-      </footer>
+      <div aria-hidden="true" className="h-16" />
     </div>
   )
 }

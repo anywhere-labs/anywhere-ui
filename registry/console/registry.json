@@ -101,6 +101,75 @@
       ]
     },
     {
+      "name": "code-input",
+      "type": "registry:component",
+      "title": "Verification Code Input & Cooldown",
+      "description": "Numeric one-time-code input with wide monospace tracking and `useCooldown` resend timer hook.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/input"
+      ],
+      "files": [
+        {
+          "path": "files/auth/code-input.tsx",
+          "type": "registry:component",
+          "target": "components/auth/code-input.tsx"
+        },
+        {
+          "path": "files/auth/use-cooldown.ts",
+          "type": "registry:component",
+          "target": "components/auth/use-cooldown.ts"
+        }
+      ]
+    },
+    {
+      "name": "provider-icon",
+      "type": "registry:component",
+      "title": "Monochrome Provider Icons",
+      "description": "Monochrome currentColor Agents Anywhere (AnywhereIcon), GitHub, Google, Apple, and OIDC icons for sign-in buttons.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "files/auth/provider-icon.tsx",
+          "type": "registry:component",
+          "target": "components/auth/provider-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "document-title",
+      "type": "registry:component",
+      "title": "Document Title Sync",
+      "description": "MutationObserver-guarded localized document.title synchronizer for Next.js App Router streaming metadata.",
+      "files": [
+        {
+          "path": "files/document-title.tsx",
+          "type": "registry:component",
+          "target": "components/document-title.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-account-switcher",
+      "type": "registry:component",
+      "title": "Inline Account Switcher",
+      "description": "Lightweight in-page account switcher for standalone flows (consent, invites, verification) without signing out.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/button",
+        "anywhere-labs/anywhere-ui/dropdown-menu",
+        "anywhere-labs/anywhere-ui/user-avatar",
+        "anywhere-labs/anywhere-ui/console-shell"
+      ],
+      "files": [
+        {
+          "path": "files/sign-in/inline-account-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/sign-in/inline-account-switcher.tsx"
+        }
+      ]
+    },
+    {
       "name": "or-divider",
       "type": "registry:component",
       "title": "Or Divider",

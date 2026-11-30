@@ -5,6 +5,13 @@ import { cn } from "@/lib/utils"
 
 export const DEFAULT_BRAND_NAME = "Agents Anywhere"
 
+const OFFICIAL_WORDMARK_NAMES = new Set([
+  "agents anywhere",
+  "anywhere account",
+  "anywhere 账户",
+  "anywhere auth",
+])
+
 const sizes = {
   sm: "text-xl",
   default: "text-2xl",
@@ -25,7 +32,7 @@ export function BrandWordmark({
   name?: string
   className?: string
 }) {
-  if (name.trim().toLowerCase() === "agents anywhere") {
+  if (OFFICIAL_WORDMARK_NAMES.has(name.trim().toLowerCase())) {
     const { unitsPerEm, top, advance, path } = AGENTS_ANYWHERE_WORDMARK
     return (
       <svg

@@ -52,8 +52,12 @@
         "anywhere-labs/anywhere-ui/dropdown-select",
         "anywhere-labs/anywhere-ui/field",
         "anywhere-labs/anywhere-ui/spinner",
+        "anywhere-labs/anywhere-ui/document-title",
         "anywhere-labs/anywhere-ui/sign-in-shell",
+        "anywhere-labs/anywhere-ui/inline-account-switcher",
         "anywhere-labs/anywhere-ui/password-input",
+        "anywhere-labs/anywhere-ui/code-input",
+        "anywhere-labs/anywhere-ui/provider-icon",
         "anywhere-labs/anywhere-ui/or-divider"
       ]
     },

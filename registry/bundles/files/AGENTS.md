@@ -18,6 +18,7 @@ Read [`.agents/skills/anywhere-ui/SKILL.md`](./.agents/skills/anywhere-ui/SKILL.
 - **Borderless discipline**: cards (`rounded-card bg-card`), theme tiles, avatars, standalone icons (no gray circle box behind lone icons), and icon-only buttons (`variant="ghost"`).
 - **Wordmark & mobile top bar**: sidebar wordmark (`SectionSwitcher`) never paints a hover background; mobile `CollapsedNavBar` keeps the sidebar trigger as a standalone ghost icon button beside the hover-free wordmark.
 - **User-facing copy & DetailCard**: never expose raw dotted claim keys or internal slugs on end-user pages; render plans/quotas/attributes with `DetailCard` / `DetailList` using rich localized titles, descriptions, and units.
+- **First-party SSO & DocumentTitle**: for Agents Anywhere SSO-only apps, use `<AnywhereIcon />` on a single `default` pill redirecting to `https://account.agents-anywhere.com` and pass `manageAccountHref` to `AccountSwitcher`. Keep `<DocumentTitle>` mounted inside `Providers` so Next.js 16 streaming metadata never reverts localized titles.
 - **Query cache consistency**: export one canonical TanStack Query hook per shared `queryKey` so different routes never cache incompatible payload shapes under the same key.
 - **Bilingual parity**: update both `lib/locales/en.ts` and `lib/locales/zh-CN.ts` together (`tests/i18n.test.ts` verifies exact key and placeholder parity).
 

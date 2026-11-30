@@ -164,17 +164,28 @@ Canonical pattern for plans, quotas, entitlements, and structured account attrib
 ### 7.2 Account Home & Sign-In
 
 - **Account Home (`/account`)**: Centered editorial hero (borderless avatar with edit button, plan badge, name, email), `/` keyboard-shortcut pill search, wireframe quick pills, a single borderless `rounded-card bg-card` contextual spotlight card, and a quiet privacy footer.
-- **Sign-In (`SignInShell`)**: Clean centered heading (`Sign in`, without redundant filler subtitles) with smooth upward reveal (`animate-in duration-700 fade-in slide-in-from-bottom-3`).
+- **Sign-In & Multi-Step Onboarding (`SignInShell`)**:
+  - Clean centered heading (`Sign in`, without redundant filler subtitles) with smooth upward reveal (`animate-in duration-700 fade-in slide-in-from-bottom-3`).
+  - **Method hierarchy**: Primary recommended entry uses a filled `default` pill at the top; secondary options (Passkey, monochrome `ProviderIcon` OAuth/OIDC buttons) sit below `OrDivider` as `outline` pills.
+  - **Compact footer**: Place `footer` directly below the action block (`mt-6`) with a bottom `h-16` spacer rather than pinning it to the viewport bottom.
+  - **One decision per screen & gated disclosure**: Split multi-step flows (email confirmation → optional password → optional 2FA) into focused steps, and hide sensitive next-step inputs (e.g., new-password fields) until prerequisite verification (e.g., email OTP) succeeds.
+  - **First-party Agents Anywhere SSO-only apps**: First-party apps (such as `Tokens Anywhere` and `Agents Anywhere`) render `SignInShell` with a single filled `default` pill CTA (`<AnywhereIcon />` + `"Sign in with Agents Anywhere"` / `"使用 Agents Anywhere 登录"`) redirecting via OIDC PKCE to `https://account.agents-anywhere.com` — no local password, registration, reset, passkey, or 2FA forms. Pass `manageAccountHref="https://account.agents-anywhere.com/account"` to `AccountSwitcher` instead of duplicating account/security pages inside product consoles.
+  - **Standalone flow account switching (`InlineAccountSwitcher`)**: Use `InlineAccountSwitcher` on sidebar-free flows (consent, invites, email verification) so users can switch accounts without signing out.
 
 ---
 
-## 8. Content & Copywriting Discipline
+## 8. Content, Brand & Copywriting Discipline
 
 1. **Strict end-user vs. admin separation**:
    - End-user plan and settings pages show human-friendly localized titles, accurate descriptions, and formatted units — never raw dotted field keys (`aa.drive_quota_mb`) or internal slugs.
    - Admin configuration pages (such as `/admin/plans`) surface the technical keys alongside an inline bilingual editor so operators can customize titles, descriptions, and units at runtime.
 2. **Bilingual parity**: Maintain identical keys and `{placeholder}` sets across `en` and `zh-CN` dictionaries (enforced by `tests/i18n.test.ts`).
-3. **Consistent brand voice**: Always address the product by its configured brand name (default `Agents Anywhere`), never internal repository codenames.
+3. **Product naming vs. unified wordmark & favicons**:
+   - Sub-products may use their specific product name in `<title>` and copy (e.g., `Anywhere Account` / `Anywhere 账户`) while keeping the unified `Agents Anywhere` pre-shaped SVG wordmark in headers and emails (`BrandWordmark` official-name allowlist), falling back to script text only for custom self-hosted brands.
+   - Ship adaptive `public/favicon.svg` (inline `prefers-color-scheme`), `favicon-{dark,light}-mode.png`, and `apple-touch-icon.png`.
+4. **Conversational Chinese placeholders & hints**: Prefer natural, polite prompts (e.g., `"我们应该如何称呼您"`, `"您的密码应该至少有 8 位"`) over literal translations or preachy multi-clause hints.
+5. **Next.js 16 `<DocumentTitle>` Guardrail**: Wrap `<DocumentTitle>` in `<Suspense>` inside `Providers` and observe `document.head` with `MutationObserver` so App Router streaming metadata reconciliation never reverts localized client titles.
+6. **Transactional Email**: Follow [`docs/email-design.en.md`](./email-design.en.md) (`#000000` canvas, `#141414` borderless card, `@3x` static PNG wordmarks, stacked bilingual copy, and explicit `UTC+8` expiration timestamps).
 
 ---
 

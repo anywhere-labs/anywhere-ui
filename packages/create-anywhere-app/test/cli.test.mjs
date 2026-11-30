@@ -52,6 +52,8 @@ test("scaffolds a complete console project with custom brand and locale", () => 
 
     assert.ok(existsSync(path.join(project, "app/globals.css")))
     assert.ok(existsSync(path.join(project, "app/harmonyos-sans-sc.css")))
+    assert.ok(existsSync(path.join(project, "public/favicon.svg")))
+    assert.ok(existsSync(path.join(project, "public/email/wordmark-dark.png")))
     assert.ok(existsSync(path.join(project, "app/account/page.tsx")))
     assert.ok(existsSync(path.join(project, "app/admin/items/page.tsx")))
     assert.ok(existsSync(path.join(project, ".agents/skills/anywhere-ui/SKILL.md")))

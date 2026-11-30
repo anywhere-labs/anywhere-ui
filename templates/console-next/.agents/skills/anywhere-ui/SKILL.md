@@ -82,14 +82,25 @@ Anywhere UI is a calm, monochrome, dark-first console aesthetic (dark is the def
   - Hide domain sections (e.g., Organizations) completely from the sidebar, quick pills, and home search when the user has no access or belongs to zero items.
 - **Account Home (`/account`)**:
   - Centered editorial hero (avatar with edit pencil, plan pill badge, display name, email), working `/` keyboard-shortcut search pill with floating pill results, wireframe quick-action pills, a single borderless `rounded-card bg-card` contextual spotlight card, and a quiet privacy footer.
-- **Sign-In (`SignInShell`)**:
-  - Clean centered heading (`Sign in` / `登录` — avoid long redundant subtitles when obvious), split identifier-first or password step, `animate-in duration-700 fade-in slide-in-from-bottom-3`.
+- **Sign-In, SSO & Onboarding (`SignInShell`)**:
+  - Clean centered heading (`Sign in` / `登录` — avoid long redundant subtitles when obvious), `animate-in duration-700 fade-in slide-in-from-bottom-3`.
+  - **Method hierarchy**: primary recommended method uses a filled `default` pill at the top; secondary methods (Passkey, monochrome `ProviderIcon` OAuth/OIDC buttons including `AnywhereIcon`) sit below `OrDivider` as `outline` pills.
+  - **Compact footer**: place `footer` directly under the action block (`mt-6`) with a bottom `h-16` spacer rather than pinning it to the viewport bottom.
+  - **One decision per step & gated disclosure**: split multi-step onboarding into one decision per screen, and hide sensitive next-step inputs (such as password fields) until prerequisite verification (e.g. email OTP via `CodeInput` + `useCooldown`) succeeds.
+  - **First-party Agents Anywhere SSO-only apps** (e.g. Tokens Anywhere, Agents Anywhere): show a single filled `default` pill CTA (`<AnywhereIcon />` + `Sign in with Agents Anywhere` / `使用 Agents Anywhere 登录`) redirecting to `https://account.agents-anywhere.com` via OIDC PKCE — omit local password/sign-up/reset/2FA forms, and pass `manageAccountHref="https://account.agents-anywhere.com/account"` to `AccountSwitcher`.
+  - **Standalone flow switching**: use `InlineAccountSwitcher` on sidebar-free flows (consent, invites, verification) to switch accounts without signing out.
 
-## 6. Content, Copywriting & State Guardrails
+## 6. Content, Copywriting, Brand Assets & State Guardrails
 
 - **Never expose raw technical keys to end users**:
   - End-user plan/entitlement/settings pages MUST NEVER display raw dotted field keys (e.g. `aa.drive_quota_mb`) or raw technical slugs (e.g. `free`) as badges or subtitles.
   - Always resolve human-friendly, rich, localized titles, descriptions, and localized units (ideally runtime-configurable by admins in the Admin console, where technical claim keys remain visible strictly to operators).
+- **Sub-product titles vs. unified wordmark & adaptive favicons**:
+  - Sub-products may use their specific product name in `<title>` and copy (e.g. `Anywhere Account` / `Anywhere 账户`) while keeping the unified `Agents Anywhere` SVG wordmark in headers and emails (`BrandWordmark` official-name allowlist).
+  - Use adaptive `public/favicon.svg` (inline `prefers-color-scheme`) + `favicon-{dark,light}-mode.png` + `apple-touch-icon.png`.
+- **Conversational Chinese placeholders & hints**: prefer natural polite prompts (e.g. `"我们应该如何称呼您"`, `"您的密码应该至少有 8 位"`) over literal translations or preachy multi-clause hints.
+- **Next.js 16 `<DocumentTitle>` guardrail**: wrap `<DocumentTitle>` in `<Suspense>` inside `Providers` and use `MutationObserver` on `document.head` so streaming metadata reconciliation never reverts localized client titles.
+- **Transactional emails**: follow `docs/email-design.md` / `docs/email-design.en.md` (`#000000` canvas, `#141414` borderless card, `@3x` static `wordmark-{dark,light}.png`, stacked bilingual copy, and exact `YYYY-MM-DD HH:MM:SS (UTC+8)` expiration timestamps).
 - **Bilingual parity**: update both `en` and `zh-CN` dictionaries together with identical keys and `{placeholder}` sets (`tests/i18n.test.ts`).
 - **TanStack Query cache-shape safety**:
   - Export **one canonical hook per shared `queryKey`** (in `lib/queries.ts` or `lib/session.ts`) instead of duplicating inline `useQuery` calls across pages.
@@ -121,4 +132,8 @@ npx shadcn@latest add anywhere-labs/anywhere-ui/button
 npx shadcn@latest add anywhere-labs/anywhere-ui/switch
 npx shadcn@latest add anywhere-labs/anywhere-ui/detail-list
 npx shadcn@latest add anywhere-labs/anywhere-ui/data-table
+npx shadcn@latest add anywhere-labs/anywhere-ui/document-title
+npx shadcn@latest add anywhere-labs/anywhere-ui/code-input
+npx shadcn@latest add anywhere-labs/anywhere-ui/provider-icon
+npx shadcn@latest add anywhere-labs/anywhere-ui/inline-account-switcher
 ```

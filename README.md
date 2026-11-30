@@ -63,6 +63,10 @@ npx shadcn@latest add anywhere-labs/anywhere-ui/switch
 npx shadcn@latest add anywhere-labs/anywhere-ui/detail-list
 npx shadcn@latest add anywhere-labs/anywhere-ui/data-table
 npx shadcn@latest add anywhere-labs/anywhere-ui/console-shell
+npx shadcn@latest add anywhere-labs/anywhere-ui/document-title
+npx shadcn@latest add anywhere-labs/anywhere-ui/code-input
+npx shadcn@latest add anywhere-labs/anywhere-ui/provider-icon
+npx shadcn@latest add anywhere-labs/anywhere-ui/inline-account-switcher
 ```
 
 查看全部可用组件：
@@ -95,6 +99,7 @@ npx shadcn@latest list anywhere-labs/anywhere-ui
 | 目录 | 说明 |
 | --- | --- |
 | `docs/design-system.md` | 完整设计系统规范（含英文版 `docs/design-system.en.md`） |
+| `docs/email-design.md` | 事务邮件暗色优先双语规范（含英文版 `docs/email-design.en.md`） |
 | `templates/console-next/` | 权威单一数据源：完整可运行的 Next.js 16 控制台模板 |
 | `registry.json` & `registry/` | shadcn Source Registry 清单与同步文件 |
 | `packages/create-anywhere-app/` | 零依赖 Node ESM 脚手架 CLI 与测试 |

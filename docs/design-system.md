@@ -191,17 +191,28 @@ Anywhere UI 追求**冷静、单色、高信噪比**的控制台美学，核心�
 ### 7.2 账户首页与登录页
 
 - **账户首页（`/account`）**：居中编辑感视觉中心——无边框大头像（带快捷编辑入口）+ 套餐胶囊 + 姓名与邮箱 → 支持 `/` 快捷键的居中胶囊搜索栏 → 线框快捷入口胶囊 → 单张无边框 `rounded-card bg-card` 上下文焦点提示卡 → 静默隐私页脚。
-- **登录页（`SignInShell`）**：极简居中主标题（如「登录」/ `Sign in`，省去冗余废话副标题），平滑上浮入场动效（`animate-in duration-700 fade-in slide-in-from-bottom-3`）。
+- **登录与多步引导页（`SignInShell`）**：
+  - 极简居中主标题（如「登录」/ `Sign in`，省去冗余废话副标题），平滑上浮入场动效（`animate-in duration-700 fade-in slide-in-from-bottom-3`）。
+  - **登录方式层级**：主推荐方式（如邮箱与密码）使用实心 `default` 胶囊置顶；分隔线（`OrDivider`）下方统一使用 `outline` 线框按钮展示 Passkey 与单色 `ProviderIcon` 第三方登录（GitHub / Google / Apple / OIDC）。
+  - **页脚贴合内容**：`footer` 紧跟操作区下方（`mt-6`），底部留 `h-16` 平衡视觉重心，避免大屏下与主按钮隔出大段空白。
+  - **多步引导与渐进式披露**：每屏只承载一个决策（例如 OAuth 邮箱确认 → 是否添加密码 → 是否添加两步验证）；涉及敏感前置条件时（如设置密码前需先完成邮箱验证码校验），在验证通过前**隐藏**下一阶段输入框。
+  - **第一方应用纯 SSO 登录模式（Agents Anywhere SSO-Only）**：接入统一认证的第一方应用（如 `Tokens Anywhere`、`Agents Anywhere`），登录页使用 `SignInShell` 居中展示单个实心 `default` 胶囊按钮（`<AnywhereIcon />` + 「使用 Agents Anywhere 登录」/ `Sign in with Agents Anywhere`）直接发起 OIDC PKCE 跳转至 `https://account.agents-anywhere.com`，**不再**在业务前端内重复实现密码、注册、重置密码、Passkey 或 2FA 表单；个人资料与安全设置统一由 `AccountSwitcher` 传入 `manageAccountHref="https://account.agents-anywhere.com/account"` 跳往账户中心。
+  - **页内轻量切换器（`InlineAccountSwitcher`）**：无侧边栏的独立流程页（授权同意、组织邀请、邮箱验证）使用轻量下拉切换已登录账号或添加账号，切账号绝不触发登出。
 
 ---
 
-## 8. 文案与数据展示纪律
+## 8. 文案、品牌与数据展示纪律
 
 1. **前后台字段严格分层**：
    - 用户前台（如 `/account/plan`、`/org/[slug]/settings`）只展示可读名称、详细说明与带单位数值，绝不泄露技术字段名（`aa.drive_quota_mb`）或原始 slug。
    - 管理员后台（如 `/admin/plans`）保留技术字段键供配置与排错，并提供可视化配置入口（如「权益展示说明」）维护各语言的展示名称、说明与单位。
 2. **中英文双语严格对齐**：所有 UI 文案同时维护 `en` 与 `zh-CN` 字典，键集合与 `{placeholder}` 占位符必须完全一致（由 `tests/i18n.test.ts` 自动检查）。
-3. **品牌口径统一**：用户可见文案统一使用实际产品名（默认 `Agents Anywhere`），不泄露内部仓库代号。
+3. **品牌口径与多产品标识**：
+   - 页面 `<title>` 与文案内使用具体子产品名（如 `Anywhere 账户` / `Anywhere Account`），但顶栏与邮件头部统一保留 `Agents Anywhere` 预设连字 SVG Wordmark（`BrandWordmark` 白名单匹配），仅在第三方自托管改名时回退为脚本字体。
+   - 浏览器标签页图标使用自适应浅/深色的 `public/favicon.svg`（内嵌 `prefers-color-scheme`）配合 `favicon-{dark,light}-mode.png` 与 `apple-touch-icon.png`。
+4. **中文表单占位符与提示语气**：使用自然礼貌的对话式短句（如「我们应该如何称呼您」「您的密码应该至少有 8 位」），避免直译腔或说教式长句。
+5. **Next.js 16 双语页面标题守卫（`<DocumentTitle>`）**：App Router 客户端导航时 Streaming Metadata 会把 `<title>` 重置为静态默认值；统一在全局 `Providers` 中通过 `<Suspense>` 包裹 `<DocumentTitle>`，利用 `MutationObserver` 监听 `document.head` 保持当前语言路由标题。
+6. **事务邮件规范**：验证码、激活、邀请与安全通知邮件遵循 [`docs/email-design.md`](./email-design.md)（纯黑 `#000000` 画布、`#141414` 无边框卡片、`@3x` 静态 PNG Wordmark、中英双语堆叠与精确 `UTC+8` 到期时间）。
 
 ---
 

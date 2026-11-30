@@ -63,6 +63,10 @@ npx shadcn@latest add anywhere-labs/anywhere-ui/switch
 npx shadcn@latest add anywhere-labs/anywhere-ui/detail-list
 npx shadcn@latest add anywhere-labs/anywhere-ui/data-table
 npx shadcn@latest add anywhere-labs/anywhere-ui/console-shell
+npx shadcn@latest add anywhere-labs/anywhere-ui/document-title
+npx shadcn@latest add anywhere-labs/anywhere-ui/code-input
+npx shadcn@latest add anywhere-labs/anywhere-ui/provider-icon
+npx shadcn@latest add anywhere-labs/anywhere-ui/inline-account-switcher
 ```
 
 Browse all available items:
@@ -95,6 +99,7 @@ Full specification in [`docs/design-system.en.md`](./docs/design-system.en.md) (
 | Path | Purpose |
 | --- | --- |
 | `docs/design-system.md` | Authoritative bilingual design system specification (`design-system.en.md` for English) |
+| `docs/email-design.md` | Transactional dark-first bilingual email specification (`email-design.en.md` for English) |
 | `templates/console-next/` | Canonical Next.js 16 console starter template |
 | `registry.json` & `registry/` | shadcn Source Registry manifests and synced source files |
 | `packages/create-anywhere-app/` | Zero-dependency Node ESM scaffold CLI and test suite |

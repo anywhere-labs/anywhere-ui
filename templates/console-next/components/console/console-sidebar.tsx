@@ -1,6 +1,6 @@
 "use client"
 
-import { Check, ChevronsUpDown, LogOut, UserPlus } from "lucide-react"
+import { Check, ChevronsUpDown, ExternalLink, LogOut, UserPlus } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -47,6 +47,7 @@ export interface SwitchableAccount {
 export interface AccountSwitcherLabels {
   triggerAria?: string
   accountsHeading?: string
+  manageAccount?: string
   addAccount?: string
   signOut?: string
   signOutAll?: string
@@ -143,6 +144,7 @@ export function ConsoleSidebar({
 export function AccountSwitcher({
   accounts,
   pending = false,
+  manageAccountHref,
   onSwitch,
   onAddAccount,
   onSignOut,
@@ -151,6 +153,8 @@ export function AccountSwitcher({
 }: {
   accounts: readonly SwitchableAccount[]
   pending?: boolean
+  /** Optional external link to centralized Anywhere Account management (e.g. for SSO-only apps). */
+  manageAccountHref?: string
   onSwitch?: (userId: string) => void
   onAddAccount?: () => void
   onSignOut?: () => void
@@ -200,8 +204,20 @@ export function AccountSwitcher({
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
-        {(onAddAccount || onSignOut || (accounts.length > 1 && onSignOutAll)) && (
-          <DropdownMenuSeparator />
+        {(manageAccountHref ||
+          onAddAccount ||
+          onSignOut ||
+          (accounts.length > 1 && onSignOutAll)) && <DropdownMenuSeparator />}
+        {manageAccountHref && (
+          <DropdownMenuItem
+            disabled={pending}
+            render={
+              <a href={manageAccountHref} target="_blank" rel="noopener noreferrer" />
+            }
+          >
+            <ExternalLink />
+            <span>{labels?.manageAccount ?? "Manage Anywhere Account"}</span>
+          </DropdownMenuItem>
         )}
         {onAddAccount && (
           <DropdownMenuItem disabled={pending} onClick={onAddAccount}>
