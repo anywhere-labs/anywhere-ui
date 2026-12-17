@@ -44,3 +44,7 @@ Read [`skills/anywhere-ui/SKILL.md`](./skills/anywhere-ui/SKILL.md) before makin
    - `node --test packages/create-anywhere-app/test/cli.test.mjs`
    - Inside `templates/console-next/` (or a scaffolded temp directory): `corepack yarn typecheck && corepack yarn lint && corepack yarn test && corepack yarn build`.
 3. Keep `README.md` (中文) and `README.en.md` (English) in sync.
+
+## Writing
+
+Use [writing](.agents/skills/writing/SKILL.md) for announcements and release notes, [ux-writing](.agents/skills/ux-writing/SKILL.md) for interface text and user help, and [tech-writing](.agents/skills/tech-writing/SKILL.md) for developer guides and reference material. Follow the [design system](docs/design-system.en.md) and [email guidelines](docs/email-design.en.md) for product-specific conventions.
