@@ -1,93 +1,93 @@
 # Layer 1 · Design Principles (设计原则)
 
-Principles exist to resolve ambiguity when no concrete rule covers a screen. Every principle below sits on a **knife-edge between two equally destructive failure modes** — avoiding both is what gives Anywhere UI its calm authority.
+**Purpose**: Resolve ambiguity when no concrete rule covers a screen. Each principle holds the knife-edge between two equally damaging failure modes so interfaces feel calm, clear, and effortless rather than either noisy or barren.
 
 ---
 
 ## 1. Hierarchy Rises from Spacing → Tone → Type; Borders Are the Last Resort
 
 - **Two bad extremes**:
-  - *Box-inside-box clutter*: slapping `1px` borders around every card, avatar, icon badge, and nested block produces visual static where lines compete with content.
-  - *Flat soup*: removing borders without establishing deliberate tonal steps or proximity spacing leaves controls floating in an unreadable gray fog.
-- **Cognitive mechanism**: The human eye resolves Gestalt **proximity** and **luminance contrast** pre-attentively (in < 50ms) at near-zero cognitive cost, whereas crisp lines act as hard perceptual walls that force sequential scanning.
-- **Four-step descending tool ladder** (stop as soon as the hierarchy reads clearly):
-  1. **Spacing (Proximity)**: Group related rows tightly (`4–8px`) and separate distinct sections generously (`≥ 2×` inner spacing).
-  2. **Monochrome tonal steps**: Step cleanly along the calibrated luminance ladder:
-     - **Dark (default)**: `#000000` canvas → `#141414` card → `#191919` raised/popover → `#252525` hover/accent → `#262626` secondary.
-     - **Light (first-class sibling)**: `#ffffff` canvas → `#f3f3f3` card → `#ececec` raised/muted → `#e4e4e4` hover/secondary (`oklch(0.92 0 0)` sidebar active pill on `#fafafa`).
-  3. **Weight & luminance**: Differentiate primary vs secondary labels via `font-semibold (600)` / `font-medium (500)` / `font-normal (400)` and `text-foreground` / `text-foreground-secondary` / `text-muted-foreground` — never by shrinking body text down a step.
-  4. **Hairline borders — strictly 3 permitted exceptions**:
+  - *Box-inside-box clutter*: putting `1px` borders around every card, avatar, icon badge, and nested block creates visual static where lines compete with content.
+  - *Flat soup*: removing borders without deliberate tonal steps or spacing leaves controls floating in an unreadable fog.
+- **Why this works**: Human vision parses Gestalt **proximity** and **luminance contrast** pre-attentively (before conscious scanning), whereas crisp lines act as perceptual walls that force sequential reading.
+- **Four-step descending ladder** (stop as soon as hierarchy reads cleanly):
+  1. **Spacing (Proximity)**: Keep related rows tight (`4–8px`) and separate distinct sections by at least `2×` the inner gap.
+  2. **Pure monochrome tonal ladder**:
+     - **Dark (default `.dark`)**: `#000000` canvas → `#141414` card → `#191919` raised/popover → `#252525` hover/accent → `#262626` secondary.
+     - **Light (first-class `:root`)**: `#ffffff` canvas → `#f3f3f3` card → `#ececec` raised/muted → `#e4e4e4` hover/secondary (`oklch(0.92 0 0)` sidebar active pill on `oklch(0.985 0 0)`).
+  3. **Weight & luminance**: Express hierarchy via `font-semibold (600)` / `font-medium (500)` / `font-normal (400)` and `text-foreground` / `text-foreground-secondary` / `text-muted-foreground` — never by shrinking readable body copy down a size step.
+  4. **Borders — strictly 3 permitted exceptions**:
      - ① Non-emphasized interactive boundaries (`Button variant="outline"`, `Input`, `Textarea`).
-     - ② Structural seams between adjacent same-tone regions (e.g. sidebar edge, table header, hairline dividers inside a card or `DetailList`).
-     - ③ Specular optical rims of Floating & Solid Glass surfaces (`GLASS_PILL_SURFACE`, `FLOATING_SURFACE`).
-- **Hard baselines**:
-  - Cards (`rounded-card bg-card`) are **borderless**.
-  - Avatars (`UserAvatar`) are **borderless**.
-  - Standalone icons (empty states, result blocks, hero spots) **never** sit inside gray circle/square boxes (`rounded-full bg-surface-raised`); render crisp bare stroke icons (`size-6`–`size-8 stroke-[1.5]`).
-  - Icon-only action buttons (table row actions, copy, pagination, mobile drawer trigger) use borderless `Button variant="ghost"`.
+     - ② Structural seams between adjacent same-tone regions (sidebar seam, table header, `10%` hairline row dividers inside a card or `DetailList`).
+     - ③ Specular optical rims of Floating & Solid Glass chrome (`GLASS_PILL_SURFACE`, `FLOATING_SURFACE`).
+- **Hard baselines**: Cards (`rounded-card bg-card`) and avatars (`UserAvatar`) are borderless. Standalone icons (empty states, result blocks) never sit inside gray circles or boxes — render bare stroke icons (`size-6`–`size-8 stroke-[1.5]`). Icon-only action buttons use borderless `Button variant="ghost"`.
 
 ---
 
 ## 2. Neutral Surfaces Carry the Weight; Color Operates on a Strict Quota
 
 - **Two bad extremes**:
-  - *Rainbow SaaS carnival*: colored hero banners, tinted primary buttons, and pastel badges dilute urgency until actual errors vanish into noise.
-  - *Sterile lifeless monochrome*: stripping every cue makes live connection status, warnings, and concurrent workspaces impossible to scan at a glance.
-- **The 95 / 5 Color Quota**:
-  - **95% pure neutral monochrome**: Pure black `#000000` (zero blue/purple tint) is the default dark canvas; pure white `#ffffff` is an independently calibrated first-class light theme (every muted ink keeps ≥ 4.5:1 contrast across all surfaces up to `--secondary`).
-  - **One primary emphasis**: The sole primary CTA uses inverted high-contrast monochrome (`bg-foreground text-background`, `variant="default"`). Allow **at most 1 filled `default` primary button** per screen or dialog.
-  - **3 strictly rationed chromatic passes** (minimal surface area only):
-    1. **Real semantic status**: `--success` (green), `--warning` (amber), `--destructive` (red) — reserved for live status text, tiny badges, and destructive confirmations.
-    2. **Multi-entity differentiation**: 8-series categorical chart palette (`--series-1..8`, never cycled within one chart) and 16-color small indicator dots (`--series-1..16`, `size-2`–`size-2.5` dots, never full colored card borders).
+  - *Rainbow SaaS carnival*: colored banners, tinted primary buttons, and pastel badges dilute urgency until real errors blend into noise.
+  - *Sterile monochrome*: removing every chromatic cue makes live connection states, warnings, and concurrent entities hard to scan.
+- **The 95 / 5 surface-area target**:
+  - **~95% pure neutral monochrome**: Pure black `#000000` (zero blue/purple cast) by default; independently calibrated `#ffffff` light mode keeping muted ink ≥ 4.5:1 across all surfaces up to `--secondary`.
+  - **Single primary emphasis**: High-contrast inverted pill (`bg-foreground text-background`, `variant="default"`). Allow **at most 1 filled `default` primary CTA** per screen or dialog.
+  - **3 strictly rationed chromatic passes** (minimal area only):
+    1. **Real semantic status**: `--success`, `--warning`, `--destructive` for live state text, small badges, and destructive confirmations.
+    2. **Multi-entity differentiation**: 8-series categorical chart palette (`--series-1..8` + `--series-other`, never cycled in one chart) and 16-color small indicator dots (`--series-1..16`, `size-2`–`size-2.5` dots, never colored card outlines).
     3. **Restrained public Hero accents**: Subtle low-saturation metallic gradients (`--silver`, `--gold`, `--gradient-connect`) strictly on public landing hero headlines.
-- **Step-1-only marketing rule**: Explanatory pitch copy and decorative hero flourishes belong **exclusively** on entry pages and Step 1. Once a user enters an operational workflow, modal, or Step 2 of onboarding, marketing copy exits immediately.
+- **Step-1-only marketing rule**: Pitch copy and hero flourishes belong exclusively on entry surfaces and Step 1; they exit immediately once the user enters operational steps, modals, or Step 2 of onboarding.
 
 ### Brand Wordmark Philosophy (Soul Anchor Inside Monochrome Chrome)
 
-Inside a deliberately quiet monochrome interface, the **Wordmark** is the primary vessel that carries a product's distinct character and soul.
+In a quiet monochrome interface, the **Wordmark** is the signature vessel carrying a product's unique character.
 
-- **Guide every product to craft its own bespoke Wordmark**: Never treat the starter template's fallback text as final shipping branding. Each new product should design a unique Wordmark tailored to its domain and temperament — whether a bespoke SVG logotype, a custom emblem + wordmark lockup, or distinctive letterforms and proportions.
+- **Design a bespoke Wordmark for every product**: Never ship the starter fallback text as final branding. Replace `components/brand-wordmark.tsx` (`BrandMark`) with a Wordmark crafted for your product — custom SVG logotype, symbol + wordmark lockup, or distinctive letterforms and proportions.
 - **What Anywhere UI governs (shell boundaries only)**:
-  1. **Single-ink `currentColor` fidelity**: Must read sharply at full contrast on both pure `#000000` and pure `#ffffff` without relying on gradients or drop shadows.
-  2. **Multi-scale clarity**: Remains balanced both at compact top-bar / sidebar scale (`size="sm"`) and entry/welcome hero scale (`size="lg"`).
-  3. **Hover-free chrome**: Never paints a hover or selected pill background (`hover:bg-sidebar-accent` is forbidden on the top sidebar wordmark). Clicking remains interactive with a clean `focus-visible` ring.
-  4. **Standalone mobile sibling**: In narrow top bars (`CollapsedNavBar`), sits beside — never wrapped inside — the sidebar expand button.
-  5. **Zero clipping**: Never wrap `<BrandMark>` in `truncate` or `overflow-hidden` containers; preserve `shrink-0 whitespace-nowrap`.
-  6. **Adaptive favicons**: Pair the wordmark with an adaptive `favicon.svg` (inline `prefers-color-scheme`) plus dark/light PNG fallbacks.
+  1. Single-ink `currentColor` legibility on pure `#000000` and pure `#ffffff` without relying on gradients or drop shadows.
+  2. Optical clarity at both compact chrome scale (`size="sm"`) and welcome/hero scale (`size="lg"`).
+  3. Zero hover or selected pill background in sidebars/top bars (`hover:bg-sidebar-accent` forbidden; keep `focus-visible`).
+  4. Placed beside — never inside — the mobile drawer trigger in `CollapsedNavBar`.
+  5. Never wrapped in `truncate` or `overflow-hidden` (`shrink-0 whitespace-nowrap`).
+  6. Paired with an adaptive `favicon.svg` (`prefers-color-scheme`) plus dark/light PNGs.
 
 ---
 
-## 3. Choose the Density State Before Drawing One Pixel
+## 3. Choose the Density Mode Before Drawing One Pixel
 
 | Dimension | High-Frequency Workbench (作业态) | Low-Frequency Console / Decision (决策态) |
 | --- | --- | --- |
-| **Typical screens** | Main workspace, live threads, file/terminal/inspector shells | Account home, profile, billing/plans, settings, sign-in, onboarding |
-| **Viewport model** | Fixed-height persistent shell (`h-dvh overflow-hidden`); independent pane scrollers | Natural document scroll (`max-w-3xl`–`max-w-5xl`) or centered single-column focus |
-| **Chrome density** | Quiet persistent rails, draggable widths, floating glass actions, keyboard shortcuts first | Generous breathing room, 1 decision per screen, gated progressive disclosure |
-| **Route switching** | **0ms instant switch** (zero page-transition delay or ghosting) | Restrained directional `<ViewTransition>` (`console-enter`, `page-rise`, `nav-forward/back`) |
+| **Typical screens** | Main workspace, live threads, editors, terminals, inspectors | Account home, profile, billing/plans, settings, sign-in, onboarding |
+| **Viewport model** | Fixed-height shell (`h-dvh overflow-hidden`); independent pane scrollers | Natural document scroll (`max-w-3xl`–`max-w-5xl`) or centered single column |
+| **Chrome density** | Quiet persistent rails, draggable widths, floating glass actions, shortcuts first | Generous breathing room, 1 decision per screen, gated progressive disclosure |
+| **Route switching** | **0ms instant cut** (zero delay or ghosting) | Restrained directional `<ViewTransition>` |
 
-Mixing these two states causes immediate friction: a console cluttered with persistent split-docks feels stressful, while a workbench with 360ms page animations feels sluggish on the tenth switch per minute.
+Mixing these modes hurts immediately: a console packed with split-docks feels stressful, while a workbench with 360ms page animations feels sluggish by the tenth switch per minute.
 
 ---
 
-## 4. Intuition Over Teaching, Honesty Over Flattery
+## 4. Intuition Over Instruction, Honesty Over Flattery
 
 - **Two bad extremes**:
-  - *Wall-of-text tutorials*: compensating for broken navigation with multi-sentence helper callouts nobody reads.
-  - *Silent ambiguity*: hiding failures inside empty states, labelling destructive buttons "OK", or disguising security trade-offs behind marketing buzzwords.
-- **Operational rules**:
-  - **Direct signposts over prose**: When a setting lives in another scope (e.g. device-level vs workspace-level), place a one-click jump link in `SplitDialog`'s `navFooter` rather than explaining how to navigate there.
-  - **Strict tri-state separation**: **Loading**, **Failed**, and **Genuinely Empty** are three distinct UI states. Never camouflage a network/permission error as "No items found".
-  - **Plain-language trade-offs**: For security, privacy, billing, or visual performance choices, calmly state *convenience vs cost* on equal footing; move cryptographic or protocol internals into help documentation.
-  - **Precise verbs & 3-part destructive confirmation**: Ban vague button labels ("OK", "Submit", "Confirm"). Every irreversible confirmation must state: ① what happens, ② what stays unaffected, and ③ whether it can be undone.
+  - *Instructional band-aids*: writing helper paragraphs to compensate for unintuitive controls or confusing navigation.
+  - *Silent ambiguity*: hiding failures inside empty states, labelling destructive buttons "OK", or disguising trade-offs behind marketing fluff.
+- **User-seat self-interrogation (mandatory after building any feature or writing any copy)**:
+  Building a feature or drafting a sentence is never finished on the first pass. Step out of builder mode into a first-time user's seat and interrogate both:
+  - **Every feature**: Does using it feel immediately intuitive? Is it as simple as it can be? Where do hidden obstacles or friction still lurk?
+  - **Every sentence**: Does it matter to the user's current task context? Is it truly necessary? Could any phrase create doubt or hesitation? *(See concrete Before/After copy examples in [`03-content.md`](./03-content.md#4-copywriting-discipline).)*
+
+| Friction Signal (After Building a Feature) | Ask Yourself | Better Outcome |
+| --- | --- | --- |
+| Explaining *where* a related setting lives in prose | Why make them hunt for it? | Put a one-click jump signpost in `SplitDialog`'s `navFooter`. |
+| Extra "Save" button on a simple preference toggle | Does this actually need batch review? | Apply immediately via `Switch` and remove the Save step. |
+| Exposing internal architecture (sync vs cache, daemon vs host) | Does the user care how it's wired to finish their task? | Express the choice in user outcomes (convenience vs trade-off); move internals to docs. |
+| Blocking error hidden as "No items found" | Will the user think their data was deleted? | Strictly separate **Loading**, **Failed** (with retry), and **Genuinely Empty**. |
+| Vague `"OK"` / `"Confirm"` on an irreversible action | Will the user hesitate or misclick? | Name the exact verb and answer: ① what happens, ② what stays untouched, ③ whether it's reversible. |
 
 ---
 
 ## 5. Shared Soul Across Platforms, Physical Honesty, Performance Is Taste
 
-- **Shared soul**: Every platform shares the exact tonal ladder, CJK/Latin typography feel, two-tier continuous corner & concentric circle rhythm, borderless card discipline, calm copywriting voice, and critically damped motion physics.
-- **Physical honesty per platform**:
-  - Native iOS / macOS / Android shells render real optical refraction where OS APIs provide it; **Web** uses high-clarity, low-cost **Floating & Solid Glass** calibrated for compositor speed (never heavy fake SVG refraction filters that drop frames).
-  - Desktop leverages keyboard shortcuts, right-click context menus (`WebContextMenuHost` / native Electron menus), edge drag resizing, and OS window safe areas.
-  - Mobile never relies on `:hover`, respects `dvh` / `safe-area-inset-*`, places primary actions in the thumb zone, and uses native-feeling swipeable `Drawer` sheets.
-- **Performance is visual polish**: Layout shift (CLS > 0), frame drops during scroll, unreadable contrast when a window loses focus, or ignored `prefers-reduced-motion` preferences are design defects — never "just engineering details".
+- **Shared soul**: Every platform shares the monochrome tonal ladder, CJK/Latin typography feel, two-tier continuous corner & concentric circle rhythm, borderless cards, calm honest voice, and critically damped motion physics.
+- **Physical honesty per platform**: Native iOS/macOS/Android shells use OS refractive glass where hardware supports it; **Web** uses fast, crystal-clear **Floating & Solid Glass** calibrated for compositor speed (never heavy fake SVG refraction filters). Desktop embraces shortcuts, right-click menus (`WebContextMenuHost`), edge dragging, and OS safe areas; Mobile avoids `:hover`, respects `dvh` / `safe-area-inset-*`, anchors primary controls in the thumb zone, and uses swipeable `Drawer` sheets.
+- **Performance is visual polish**: Layout shift (CLS > 0), dropped scroll frames, unreadable unfocused windows, and ignored `prefers-reduced-motion` preferences are design defects — never "just engineering details".
