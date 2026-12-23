@@ -3,16 +3,10 @@
     {
       "name": "brand-wordmark",
       "type": "registry:component",
-      "title": "Brand Wordmark",
-      "description": "Pre-shaped Agents Anywhere SVG wordmark with Caveat script fallback for custom brand names.",
-      "dependencies": ["@fontsource/caveat"],
+      "title": "Brand Mark Slot",
+      "description": "Customizable monochrome `BrandMark` (alias `BrandWordmark`) slot designed for each product's bespoke wordmark inside Anywhere UI shells.",
       "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
       "files": [
-        {
-          "path": "files/brand-wordmark-path.ts",
-          "type": "registry:component",
-          "target": "components/brand-wordmark-path.ts"
-        },
         {
           "path": "files/brand-wordmark.tsx",
           "type": "registry:component",
@@ -56,8 +50,8 @@
     {
       "name": "field",
       "type": "registry:component",
-      "title": "Field & Notice",
-      "description": "Stacked form field wrapper and semantic status notice banner.",
+      "title": "Field, useFieldId & Notice",
+      "description": "Stacked form field wrapper with automatic `useId()` label binding (`useFieldId`) and semantic status notice banner.",
       "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
       "files": [
         {
@@ -126,7 +120,7 @@
       "name": "provider-icon",
       "type": "registry:component",
       "title": "Monochrome Provider Icons",
-      "description": "Monochrome currentColor Agents Anywhere (AnywhereIcon), GitHub, Google, Apple, and OIDC icons for sign-in buttons.",
+      "description": "Monochrome currentColor SSO provider icons for sign-in buttons.",
       "dependencies": ["lucide-react"],
       "files": [
         {
@@ -186,7 +180,7 @@
       "name": "sign-in-shell",
       "type": "registry:block",
       "title": "Sign-In Shell",
-      "description": "Minimal centered auth page frame with wordmark header, animated rise, StepHeading, and borderless ResultCard.",
+      "description": "Minimal centered auth page frame with BrandMark header, animated rise, StepHeading, and borderless ResultCard.",
       "registryDependencies": ["anywhere-labs/anywhere-ui/brand-wordmark"],
       "files": [
         {
@@ -293,7 +287,7 @@
       "name": "page-transition",
       "type": "registry:component",
       "title": "Page Transition & Reveal Hook",
-      "description": "React `<ViewTransition>` wrapper (`console-enter`, `page-rise`, `nav-forward`, `nav-back`) and `useRevealInTransition` hook.",
+      "description": "React `<ViewTransition>` wrapper (`console-enter`, `page-rise`, `nav-forward`, `nav-back`, `disabled` for 0ms workbenches) and `useRevealInTransition` hook.",
       "dependencies": ["lucide-react"],
       "files": [
         {
@@ -320,6 +314,25 @@
           "path": "files/console/pagination.tsx",
           "type": "registry:component",
           "target": "components/console/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-capsule",
+      "type": "registry:component",
+      "title": "Status Capsule",
+      "description": "Zero-CLS top-centered Solid Glass status capsule collapsing concurrent notices into 1 pill + `+N` with expandable details, copyable errors, and recovery actions.",
+      "dependencies": ["lucide-react", "sonner"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/button",
+        "anywhere-labs/anywhere-ui/glass-pill"
+      ],
+      "files": [
+        {
+          "path": "files/console/status-capsule.tsx",
+          "type": "registry:component",
+          "target": "components/console/status-capsule.tsx"
         }
       ]
     },
@@ -374,11 +387,13 @@
       "name": "console-shell",
       "type": "registry:block",
       "title": "Console Shell",
-      "description": "Complete collapsible console frame: ViewTransition entrance/rise, hover-free SectionSwitcher wordmark, footer AccountSwitcher, standalone mobile CollapsedNavBar trigger, and ConsoleSidebar.",
+      "description": "Complete collapsible console frame: ViewTransition entrance/rise, hover-free SectionSwitcher brand mark, footer AccountSwitcher, overlay-capable mobile CollapsedNavBar, and ConsoleSidebar.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/button",
         "anywhere-labs/anywhere-ui/dropdown-menu",
+        "anywhere-labs/anywhere-ui/glass-pill",
+        "anywhere-labs/anywhere-ui/progressive-blur",
         "anywhere-labs/anywhere-ui/sidebar",
         "anywhere-labs/anywhere-ui/brand-wordmark",
         "anywhere-labs/anywhere-ui/page-transition",

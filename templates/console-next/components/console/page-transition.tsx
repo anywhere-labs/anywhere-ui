@@ -21,18 +21,22 @@ const directions = {
 }
 
 /**
- * Wraps a console frame or content area in React `<ViewTransition>`:
+ * Wraps a low-frequency Console frame or content area in React `<ViewTransition>`:
  * - `arrival="enter"`: fades the whole console up into view (`console-enter`).
  * - `arrival="rise"`: gently lifts each arriving page (`page-rise`).
  * - `NAV_FORWARD` / `NAV_BACK`: directional horizontal slide between sections.
+ * - `disabled`: bypasses `<ViewTransition>` completely (for 0ms high-frequency Workbench switches).
  */
 export function PageTransition({
   arrival,
+  disabled = false,
   children,
 }: {
   arrival?: "rise" | "enter"
+  disabled?: boolean
   children: React.ReactNode
 }) {
+  if (disabled) return <>{children}</>
   return (
     <ViewTransition
       enter={

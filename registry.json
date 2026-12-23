@@ -6,6 +6,7 @@
     "registry/theme/registry.json",
     "registry/ui/registry.json",
     "registry/console/registry.json",
+    "registry/workbench/registry.json",
     "registry/bundles/registry.json"
   ]
 }

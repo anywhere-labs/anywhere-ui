@@ -26,12 +26,11 @@ Email clients widely strip CSS custom properties and `oklch()`, so email HTML us
 
 ## 2. Static `@3x` Brand Wordmark Assets
 
-Most email clients (Gmail, Apple Mail, Outlook, QQ Mail) strip inline `<svg>` and `@font-face` web fonts. Never ship inline SVG or `@fontsource/caveat` in email templates — render pre-rasterized **`@3x` transparent PNGs** instead:
+Most email clients (Gmail, Apple Mail, Outlook, QQ Mail) strip inline `<svg>` and `@font-face` web fonts. Never ship inline SVG or custom web fonts in email templates — pre-rasterize each product's bespoke wordmark as **`@3x` transparent PNGs** instead:
 
-- Dark-canvas white wordmark: `public/email/wordmark-dark.png` (displayed at `width="158" height="25"`)
+- Dark-canvas white wordmark: `public/email/wordmark-dark.png` (exported at 3x density with crisp natural proportions)
 - Light-surface dark wordmark: `public/email/wordmark-light.png`
-- When a self-hoster customizes `brand_name` outside official Anywhere Labs names, fall back cleanly to bold system sans text (`15px; font-weight: 600; color: #fafafa`).
-- Sub-products (`Anywhere Account` / `Anywhere Auth`) keep the unified `Agents Anywhere` wordmark in the email header.
+- When self-hosted or when no rasterized asset is provided, fall back cleanly to bold system sans text (`15px; font-weight: 600; color: #fafafa`).
 
 ---
 

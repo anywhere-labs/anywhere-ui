@@ -2,10 +2,12 @@
 
 import {
   ArrowLeft,
+  Component,
   Home,
   LayoutDashboard,
   Layers,
   Palette,
+  PanelLeft,
   Settings,
   ShieldCheck,
   UserRound,
@@ -29,6 +31,8 @@ import {
 export const ACCOUNT_HOME = "/account"
 export const PROFILE_PATH = "/account/profile"
 export const APPEARANCE_PATH = "/account/appearance"
+export const GALLERY_PATH = "/account/gallery"
+export const WORKBENCH_PATH = "/workbench"
 export const ADMIN_HOME = "/admin"
 export const ADMIN_ITEMS_PATH = "/admin/items"
 export const ADMIN_SETTINGS_PATH = "/admin/settings"
@@ -63,6 +67,7 @@ export function AppConsole({
             items: [
               { title: t("shell.navProfile"), href: PROFILE_PATH, icon: UserRound },
               { title: t("shell.navAppearance"), href: APPEARANCE_PATH, icon: Palette },
+              { title: t("shell.navGallery"), href: GALLERY_PATH, icon: Component },
             ],
           },
         ]
@@ -92,6 +97,11 @@ export function AppConsole({
       icon: ShieldCheck,
     })
   }
+  destinations.push({
+    href: WORKBENCH_PATH,
+    title: t("shell.navWorkbench"),
+    icon: PanelLeft,
+  })
 
   const accounts =
     accountsQuery.data && accountsQuery.data.length > 0

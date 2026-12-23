@@ -1,21 +1,21 @@
-# Anywhere UI
+# Anywhere UI v2
 
 **English** · [简体中文](./README.md)
 
-**Anywhere UI** is Anywhere Labs' monochrome, dark-first web design system, public shadcn GitHub Source Registry, and one-click Next.js console starter — distilled from `Agents Anywhere`, `Tokens Anywhere`, and our unified identity console.
+**Anywhere UI v2** is Anywhere Labs' six-layer web design system, public shadcn GitHub Source Registry, and one-click console & workbench starter. It delivers a monochrome dark-first palette, **Floating & Solid Glass** materials, a complete offcanvas/flip sidebar & **5-category page-flip architecture**, live interactive **Component Gallery** (`/account/gallery`) and fixed-viewport **Workbench** (`/workbench`) demos, plus a modular 6-layer AI Agent Skill and automated design guardrails.
 
-## One-Click Console & Admin Scaffold
+## One-Click Project Scaffold
 
 Run directly with zero global installation:
 
 ```bash
-npx github:anywhere-labs/anywhere-ui my-console
+npx github:anywhere-labs/anywhere-ui my-workspace
 ```
 
 Or pass flags non-interactively:
 
 ```bash
-npx github:anywhere-labs/anywhere-ui my-console \
+npx github:anywhere-labs/anywhere-ui my-workspace \
   --brand "My Workspace" \
   --locale en \
   --yes
@@ -25,51 +25,57 @@ Available flags:
 
 | Flag | Description |
 | --- | --- |
-| `--brand <name>` | Brand wordmark & page title (default: `"Agents Anywhere"`) |
+| `--brand <name>` | Brand title & default wordmark slot label (default: `"My Workspace"`) |
 | `--slug <name>` | `package.json` name (defaults to directory basename) |
 | `--locale <en\|zh-CN>` | Fallback locale (browser still auto-detects `zh-CN` / `en`) |
-| `--no-admin` | Omit `/admin` routes for an account-only console |
+| `--no-admin` | Omit `/admin` routes for a streamlined starter |
 | `--no-install` | Skip running `corepack yarn install` |
 | `--no-git` | Skip running `git init` |
 | `-y, --yes` | Skip interactive prompts |
 
-### Connect Your Real Backend in 3 Files
+### Customize Brand & Connect Your Backend (4 Files)
 
-The generated project runs out of the box (`corepack yarn dev`) with a built-in demo session and sample CRUD store. To wire real business logic, replace only:
+The scaffolded project runs out of the box (`corepack yarn dev`) with an account console, interactive `/account/gallery`, live `/workbench` demo, and CRUD store. Customize:
 
 1. **`lib/config.ts`** — brand name, description, default locale, and feature flags.
-2. **`lib/session.ts`** — implement `AuthAdapter` against your own backend (cookie session, OIDC BFF, FastAPI, NextAuth, etc.) while keeping `SessionGate` and `<ViewTransition>` motion intact.
-3. **`lib/items-store.ts`** — replace the demo CRUD/settings hooks with your API client and add domain routes under `app/admin/` and `app/account/`.
+2. **`components/brand-wordmark.tsx`** — replace the starter `BrandMark` fallback with your product's own bespoke monochrome Wordmark (custom SVG logotype, symbol + wordmark lockup, or distinctive lettering).
+3. **`lib/session.ts`** — implement `AuthAdapter` against your auth backend (cookie session, OIDC BFF, etc.).
+4. **`lib/items-store.ts`** — replace the demo CRUD/settings store with your real API client.
 
 ---
 
 ## Install Into an Existing Next.js App (shadcn GitHub Registry)
 
-This repository works natively as a public shadcn GitHub Source Registry:
-
 ```bash
-# Full console kit (theme tokens + CJK HarmonyOS Sans SC + all 23 UI primitives + ConsoleShell / DataTable / FormLayout / SignInShell)
-npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-console
-
-# Base theme + core pill/G2 UI primitives only
+# Core theme tokens, CJK-only HarmonyOS Sans SC, and pill/G2 UI primitives
 npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-base
 
-# AI guardrails (AGENTS.md + .agents/skills/anywhere-ui/SKILL.md + tests/design-discipline.test.ts)
+# Full console kit (ConsoleShell, AccountSwitcher, DataTable, FormLayout, DetailList, SignInShell)
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-console
+
+# Floating & Solid Glass kit (GlassPillGroup, FLOATING_SURFACE tiers, ProgressiveBlur, StatusCapsule)
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-glass
+
+# Workbench layout kit (Drawer, Dock, ResizeHandle, SplitDialog, ResizableSplitPane, SidebarFlipTrack, SidebarReopen, Carousel, WebContextMenuHost, DropInsertionLine, Card, Collapsible, Empty, HoverCard, Item, Progress, VirtualList)
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-workbench
+
+# One-time narrative onboarding slide kit (SlideFrame, RevealText, onboarding.css)
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-onboarding
+
+# 6-layer AI guardrails (AGENTS.md + SKILL.md + 6 reference modules + design-discipline.test.ts)
 npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-ai-kit
 
-# Individual primitives or console modules
-npx shadcn@latest add anywhere-labs/anywhere-ui/button
-npx shadcn@latest add anywhere-labs/anywhere-ui/switch
-npx shadcn@latest add anywhere-labs/anywhere-ui/detail-list
-npx shadcn@latest add anywhere-labs/anywhere-ui/data-table
-npx shadcn@latest add anywhere-labs/anywhere-ui/console-shell
-npx shadcn@latest add anywhere-labs/anywhere-ui/document-title
-npx shadcn@latest add anywhere-labs/anywhere-ui/code-input
-npx shadcn@latest add anywhere-labs/anywhere-ui/provider-icon
-npx shadcn@latest add anywhere-labs/anywhere-ui/inline-account-switcher
+# Individual components
+npx shadcn@latest add anywhere-labs/anywhere-ui/glass-pill
+npx shadcn@latest add anywhere-labs/anywhere-ui/progressive-blur
+npx shadcn@latest add anywhere-labs/anywhere-ui/status-capsule
+npx shadcn@latest add anywhere-labs/anywhere-ui/dock
+npx shadcn@latest add anywhere-labs/anywhere-ui/split-dialog
+npx shadcn@latest add anywhere-labs/anywhere-ui/sidebar-flip-track
+npx shadcn@latest add anywhere-labs/anywhere-ui/carousel
 ```
 
-Browse all available items:
+Browse all items:
 
 ```bash
 npx shadcn@latest list anywhere-labs/anywhere-ui
@@ -77,34 +83,28 @@ npx shadcn@latest list anywhere-labs/anywhere-ui
 
 ---
 
-## Design System Highlights
+## Six-Layer Design System Highlights
 
-Full specification in [`docs/design-system.en.md`](./docs/design-system.en.md) (中文版 [`docs/design-system.md`](./docs/design-system.md)), plus the reusable AI Agent skill in [`skills/anywhere-ui/SKILL.md`](./skills/anywhere-ui/SKILL.md):
+Full bilingual specification in [`docs/design-system.en.md`](./docs/design-system.en.md) (中文版 [`docs/design-system.md`](./docs/design-system.md)), with the modular AI Agent Skill in [`skills/anywhere-ui/SKILL.md`](./skills/anywhere-ui/SKILL.md) and `skills/anywhere-ui/references/01..06-*.md`:
 
-- **Monochrome semantic tokens**: pure `#000000` dark canvas (default) with borderless `#141414` cards; `#ffffff` light canvas with `#f3f3f3` cards and clear `oklch(0.92 0 0)` sidebar active contrast. Zero hard-coded hex colors in `.tsx`.
-- **Mixed Latin + CJK typography**: self-hosted variable **HarmonyOS Sans SC** (`@luzixu/harmonyos-sans`, CJK/punctuation subsets only) ahead of native **SF Pro / Segoe UI** — Chinese renders in HarmonyOS Sans across macOS/Windows/Linux while English remains native SF Pro / Segoe UI with zero CJK font download on pure English pages.
-- **Two-tier corner geometry (`corner-shape`)**:
-  - Cards, dialogs, popovers, textareas, tiles, and card skeletons use subtle G2 `superellipse(1.35)` (`--radius: 0.75rem`, `rounded-card` ≈ `31.2px`).
-  - Pills and circles (`rounded-full`, buttons, single-line inputs, badges, switches, sidebar items, avatars) stay strictly `corner-shape: round`.
-- **Restrained controls, chrome & human-first copy**:
-  - Two pill button hierarchies: emphasized filled `default` and calm wireframe `outline`, with optical pill padding (`px-4` / `px-5`).
-  - `base-luma` pill-in-pill `Switch` (`44×20` track + `24×16` pill thumb).
-  - Borderless cards, theme tiles, avatars, standalone icons, and `ghost` icon-only buttons.
-  - Hover-free sidebar wordmark (`SectionSwitcher`, interactive on click only), standalone top `Home` group, footer `AccountSwitcher` (switch accounts / add account / sign out), language consolidated into `Appearance` (no duplicate sidebar footer language row), and a standalone mobile sidebar trigger separate from the wordmark in `CollapsedNavBar`.
-  - End-user plans and attributes use `DetailCard` / `DetailList` with configurable rich localized copy (never leaking raw technical keys or slugs); static guardrails also enforce TanStack Query shared-key shape consistency.
-- **React `<ViewTransition>` motion**: `console-enter`, `page-rise`, `nav-forward` / `nav-back`, and calm sign-in entrance.
+- **Layer 1 · Principles**: Hierarchy from spacing → tone → typography, borders as last resort; 95% pure monochrome load-bearing + rationed color quota (8 chart series + 16 entity dots); bespoke product `BrandMark` soul anchor; density mode first (Workbench vs Console).
+- **Layer 2 · Layout, Complete Sidebar & 5-Category Page Flips**: Strict separation of Workbench, Console, and Focused Flow; offcanvas `0px` sidebar with floating Solid Glass `SidebarReopen`, draggable `ResizeHandle`, mobile swipeable `Drawer` (`data-base-ui-swipe-ignore="y"`), `.sidebar-scroll-fade`, and Desktop native translucent sidebar tokens; 3-state adaptive `Dock` (`push` ↔ `overlay` sharing one React subtree → mobile `Drawer`); `SplitDialog` dual-mode settings.
+- **Layer 3 · Content & Typography**: Strict 6-step type scale (`12/14/15/16/18/24px`, iOS 16px focus-zoom prevention, zero arbitrary font sizes) + 3 weights; CJK-only self-hosted **HarmonyOS Sans SC** ahead of native **SF Pro / Segoe UI**; `tabular-nums` for human values; `DetailCard`/`DetailList` hiding raw technical keys.
+- **Layer 4 · Components & 4-Tier Floating/Solid Glass**: Flat cards and routine dialogs/menus remain opaque; calibrated glass powers Tier 1 `GlassPillGroup`/`StatusCapsule`, Tier 2 `FLOATING_SURFACE`, Tier 3 trays & elevated decision cards, and Tier 4 3-scale `ProgressiveBlur` (0→16px scroll reveal on top, zero blur on bottom); two-tier `corner-shape` (`superellipse(1.35)` + strictly `round` pills) and concentric radius math.
+- **Layer 5 · Motion & 5-Category Flip Calibration**: 2×2 frequency × spatial matrix; critically damped `DOCK_EASE = cubic-bezier(0.32, 0.72, 0, 1)` with zero overshoot; 0ms Workbench switches, directional Console `<ViewTransition>`, 240ms `SidebarFlipTrack` with `retained` exit preservation, `Carousel` expand-all, and one-time `SlideFrame` + `RevealText`.
+- **Layer 6 · Craft & Automated Guardrails**: IME-safe Enter (`isImeComposing`), Chrome 144 `overscroll-behavior` & Chromium macOS `scrollBounce` defenses, Backdrop Root protection, `extendTailwindMerge`, and non-vacuous static discipline tests.
 
 ## Repository Layout & Local Checks
 
 | Path | Purpose |
 | --- | --- |
-| `docs/design-system.md` | Authoritative bilingual design system specification (`design-system.en.md` for English) |
-| `docs/email-design.md` | Transactional dark-first bilingual email specification (`email-design.en.md` for English) |
-| `templates/console-next/` | Canonical Next.js 16 console starter template |
+| `docs/design-system.md` | Authoritative 6-layer bilingual design spec (`design-system.en.md` for English) |
+| `docs/email-design.md` | Transactional dark-first bilingual email spec (`email-design.en.md` for English) |
+| `templates/console-next/` | Canonical Next.js 16 starter (with live `/account/gallery` & `/workbench` showcases) |
 | `registry.json` & `registry/` | shadcn Source Registry manifests and synced source files |
-| `packages/create-anywhere-app/` | Zero-dependency Node ESM scaffold CLI and test suite |
-| `skills/anywhere-ui/SKILL.md` | Reusable AI Agent design system skill |
-| `scripts/sync-registry.mjs` | Synchronizes canonical template & skill files into `registry/` (`--check` in CI) |
+| `packages/create-anywhere-app/` | Zero-dependency Node ESM scaffold CLI and tests |
+| `skills/anywhere-ui/` | Concise router `SKILL.md` + `references/01..06-*.md` 6-layer modules |
+| `scripts/sync-registry.mjs` | Syncs canonical template & skill files into `registry/` (`--check` in CI) |
 
 ```bash
 node scripts/sync-registry.mjs --check

@@ -9,13 +9,16 @@ import { DocumentTitle } from "@/components/document-title"
 import { HtmlLang, useI18n } from "@/components/i18n-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { WebContextMenuHost } from "@/components/ui/web-context-menu-host"
 import { APP_CONFIG } from "@/lib/config"
 import type { MessageKey } from "@/lib/i18n"
 
 const ROUTE_TITLE_KEYS: Array<[string, MessageKey]> = [
   ["/account/profile", "shell.navProfile"],
   ["/account/appearance", "shell.navAppearance"],
+  ["/account/gallery", "shell.navGallery"],
   ["/account", "shell.navHome"],
+  ["/workbench", "shell.navWorkbench"],
   ["/admin/items", "shell.navItems"],
   ["/admin/settings", "shell.navSettings"],
   ["/admin", "shell.navOverview"],
@@ -56,6 +59,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <ConsoleDocumentTitle />
           </Suspense>
           {children}
+          <WebContextMenuHost />
           <Toaster position="top-center" />
         </TooltipProvider>
       </ThemeProvider>

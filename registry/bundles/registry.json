@@ -3,21 +3,28 @@
     {
       "name": "anywhere-base",
       "type": "registry:block",
-      "title": "Anywhere UI Base Preset",
-      "description": "One-command install of Anywhere UI theme tokens, HarmonyOS Sans SC CJK font, and core pill/G2 UI primitives.",
+      "title": "Anywhere UI v2 Base Preset",
+      "description": "One-command install of Anywhere UI v2 theme tokens, CJK HarmonyOS Sans SC font, IME guard, and core pill/G2 UI primitives.",
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/theme",
+        "anywhere-labs/anywhere-ui/ime",
         "anywhere-labs/anywhere-ui/alert-dialog",
         "anywhere-labs/anywhere-ui/avatar",
         "anywhere-labs/anywhere-ui/badge",
         "anywhere-labs/anywhere-ui/button",
+        "anywhere-labs/anywhere-ui/card",
         "anywhere-labs/anywhere-ui/checkbox",
+        "anywhere-labs/anywhere-ui/collapsible",
         "anywhere-labs/anywhere-ui/dialog",
         "anywhere-labs/anywhere-ui/dropdown-menu",
+        "anywhere-labs/anywhere-ui/empty",
+        "anywhere-labs/anywhere-ui/hover-card",
         "anywhere-labs/anywhere-ui/input",
         "anywhere-labs/anywhere-ui/input-group",
+        "anywhere-labs/anywhere-ui/item",
         "anywhere-labs/anywhere-ui/label",
         "anywhere-labs/anywhere-ui/popover",
+        "anywhere-labs/anywhere-ui/progress",
         "anywhere-labs/anywhere-ui/radio-group",
         "anywhere-labs/anywhere-ui/scroll-area",
         "anywhere-labs/anywhere-ui/separator",
@@ -32,11 +39,12 @@
     {
       "name": "anywhere-console",
       "type": "registry:block",
-      "title": "Anywhere UI Console Kit",
-      "description": "Full Anywhere UI system: base theme, all 23 UI primitives, ConsoleShell with ViewTransition motion, DataTable, FormLayout, ActionList, Pagination, SearchInput, and SignInShell.",
+      "title": "Anywhere UI v2 Console Kit",
+      "description": "Full Console system: base theme, core UI primitives, ConsoleShell with ViewTransition motion, AccountSwitcher, DataTable, FormLayout, ActionList, DetailList, Pagination, SearchInput, and SignInShell.",
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/anywhere-base",
         "anywhere-labs/anywhere-ui/sheet",
+        "anywhere-labs/anywhere-ui/drawer",
         "anywhere-labs/anywhere-ui/sidebar",
         "anywhere-labs/anywhere-ui/table",
         "anywhere-labs/anywhere-ui/console-shell",
@@ -62,10 +70,63 @@
       ]
     },
     {
+      "name": "anywhere-glass",
+      "type": "registry:block",
+      "title": "Anywhere UI v2 Floating & Solid Glass Kit",
+      "description": "Four-tier Floating & Solid Glass material system: Tier 1 GlassPillGroup, Tier 2/3 FLOATING_SURFACE tokens, Tier 4 three-scale ProgressiveBlur + scroll reveal, and zero-CLS StatusCapsule.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/theme",
+        "anywhere-labs/anywhere-ui/glass-pill",
+        "anywhere-labs/anywhere-ui/floating-surface",
+        "anywhere-labs/anywhere-ui/soft-edge-scroll",
+        "anywhere-labs/anywhere-ui/progressive-blur",
+        "anywhere-labs/anywhere-ui/status-capsule"
+      ]
+    },
+    {
+      "name": "anywhere-workbench",
+      "type": "registry:block",
+      "title": "Anywhere UI v2 Workbench Kit",
+      "description": "Complete multi-pane Workbench kit: Drawer, offcanvas Sidebar, SidebarReopen, SidebarFlipTrack, adaptive Dock, ResizeHandle, SplitDialog, ResizableSplitPane, Carousel, WebContextMenuHost, DropInsertionLine, VirtualList, and Desktop translucent sidebar sync.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/anywhere-glass",
+        "anywhere-labs/anywhere-ui/sidebar-translucency",
+        "anywhere-labs/anywhere-ui/drawer",
+        "anywhere-labs/anywhere-ui/sidebar",
+        "anywhere-labs/anywhere-ui/dock",
+        "anywhere-labs/anywhere-ui/resize-handle",
+        "anywhere-labs/anywhere-ui/use-panel-width",
+        "anywhere-labs/anywhere-ui/split-dialog",
+        "anywhere-labs/anywhere-ui/resizable-split-pane",
+        "anywhere-labs/anywhere-ui/sidebar-reopen",
+        "anywhere-labs/anywhere-ui/sidebar-flip-track",
+        "anywhere-labs/anywhere-ui/carousel",
+        "anywhere-labs/anywhere-ui/web-context-menu-host",
+        "anywhere-labs/anywhere-ui/drop-insertion-line",
+        "anywhere-labs/anywhere-ui/card",
+        "anywhere-labs/anywhere-ui/collapsible",
+        "anywhere-labs/anywhere-ui/empty",
+        "anywhere-labs/anywhere-ui/hover-card",
+        "anywhere-labs/anywhere-ui/item",
+        "anywhere-labs/anywhere-ui/progress",
+        "anywhere-labs/anywhere-ui/virtual-list"
+      ]
+    },
+    {
+      "name": "anywhere-onboarding",
+      "type": "registry:block",
+      "title": "Anywhere UI v2 Narrative Onboarding Kit",
+      "description": "One-time full-screen directional onboarding flow (`SlideFrame`, `RevealText`, and `onboarding.css`).",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/theme",
+        "anywhere-labs/anywhere-ui/onboarding-slides"
+      ]
+    },
+    {
       "name": "anywhere-ai-kit",
       "type": "registry:item",
-      "title": "Anywhere UI AI Guardrails",
-      "description": "Installs AGENTS.md, the reusable `.agents/skills/anywhere-ui/SKILL.md` skill, and `tests/design-discipline.test.ts`.",
+      "title": "Anywhere UI v2 AI Guardrails (6-Layer Skill)",
+      "description": "Installs AGENTS.md, the modular 6-layer `.agents/skills/anywhere-ui/` skill (SKILL.md + 6 reference modules), and `tests/design-discipline.test.ts`.",
       "files": [
         {
           "path": "files/AGENTS.md",
@@ -76,6 +137,36 @@
           "path": "files/SKILL.md",
           "type": "registry:file",
           "target": ".agents/skills/anywhere-ui/SKILL.md"
+        },
+        {
+          "path": "files/references/01-principles.md",
+          "type": "registry:file",
+          "target": ".agents/skills/anywhere-ui/references/01-principles.md"
+        },
+        {
+          "path": "files/references/02-layout.md",
+          "type": "registry:file",
+          "target": ".agents/skills/anywhere-ui/references/02-layout.md"
+        },
+        {
+          "path": "files/references/03-content.md",
+          "type": "registry:file",
+          "target": ".agents/skills/anywhere-ui/references/03-content.md"
+        },
+        {
+          "path": "files/references/04-components-and-solid-glass.md",
+          "type": "registry:file",
+          "target": ".agents/skills/anywhere-ui/references/04-components-and-solid-glass.md"
+        },
+        {
+          "path": "files/references/05-motion.md",
+          "type": "registry:file",
+          "target": ".agents/skills/anywhere-ui/references/05-motion.md"
+        },
+        {
+          "path": "files/references/06-craft-and-polish.md",
+          "type": "registry:file",
+          "target": ".agents/skills/anywhere-ui/references/06-craft-and-polish.md"
         },
         {
           "path": "files/design-discipline.test.ts",

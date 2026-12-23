@@ -44,7 +44,7 @@ Usage:
   create-anywhere-app [target-dir] [options]
 
 Options:
-  --brand <name>        Brand wordmark & title (default: "Agents Anywhere")
+  --brand <name>        Brand name for title & wordmark slot (default: "My Workspace")
   --slug <name>         package.json name (default: directory basename)
   --locale <en|zh-CN>   Fallback locale (default: "en"; browser auto-detects zh-CN)
   --no-admin            Omit the /admin console section (account console only)
@@ -131,7 +131,7 @@ async function promptMissing(opts) {
     return {
       ...opts,
       dir: opts.dir || "my-anywhere-console",
-      brand: opts.brand || "Agents Anywhere",
+      brand: opts.brand || "My Workspace",
     }
   }
 
@@ -143,8 +143,8 @@ async function promptMissing(opts) {
         "my-anywhere-console"
     const brandAnswer = opts.brand
       ? opts.brand
-      : (await rl.question("Brand name (Agents Anywhere): ")).trim() ||
-        "Agents Anywhere"
+      : (await rl.question("Brand name (My Workspace): ")).trim() ||
+        "My Workspace"
     return { ...opts, dir: dirAnswer, brand: brandAnswer }
   } finally {
     rl.close()
@@ -185,13 +185,14 @@ function scaffold(opts) {
  * Business Swap #1: Application identity and feature flags.
  *
  * Update these values (or wire them to environment variables) to rebrand the
- * entire console — wordmark, page titles, default locale, and enabled sections.
+ * console — then replace \`components/brand-wordmark.tsx\` with your product's
+ * own bespoke monochrome wordmark.
  */
 export const APP_CONFIG = {
-  /** Displayed in the sidebar wordmark, sign-in header, and browser tab title. */
+  /** Displayed in the sidebar wordmark slot, sign-in header, and browser tab title. */
   brandName: ${escapeTsString(opts.brand)},
   /** Meta description for the application. */
-  description: ${escapeTsString(`${opts.brand} console and admin workspace.`)},
+  description: ${escapeTsString(`${opts.brand} console, workbench, and admin workspace.`)},
   /** Fallback locale before client browser detection runs. */
   defaultLocale: ${escapeTsString(opts.locale)} as "en" | "zh-CN",
   /** Show the Admin console switcher destination for users with role === "admin". */
@@ -251,10 +252,11 @@ export const APP_CONFIG = {
   if (displayDir !== ".") console.log(`  cd ${displayDir}`)
   if (!installed) console.log("  corepack yarn install")
   console.log("  corepack yarn dev")
-  console.log("\nConnect your real backend by replacing just 3 files:")
-  console.log("  1. lib/config.ts       — brand name, locale & feature flags")
-  console.log("  2. lib/session.ts      — AuthAdapter (OIDC / cookie session / API)")
-  console.log("  3. lib/items-store.ts  — domain queries & mutations")
+  console.log("\nConnect your real backend and brand identity:")
+  console.log("  1. lib/config.ts                — brand name, locale & feature flags")
+  console.log("  2. components/brand-wordmark.tsx — replace with your bespoke wordmark")
+  console.log("  3. lib/session.ts               — AuthAdapter (OIDC / cookie session / API)")
+  console.log("  4. lib/items-store.ts           — domain queries & mutations")
 }
 
 async function main() {

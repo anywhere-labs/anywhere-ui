@@ -1,6 +1,6 @@
 {
   "name": "anywhere-console-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
   "packageManager": "yarn@4.6.0",
@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@fontsource/caveat": "^5.2.6",
     "@luzixu/harmonyos-sans": "0.1.2",
     "@tanstack/react-query": "^5.101.2",
     "class-variance-authority": "^0.7.1",
