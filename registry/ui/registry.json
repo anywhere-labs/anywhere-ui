@@ -64,6 +64,35 @@
       ]
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Borderless tonal card primitive (`rounded-card bg-card`) with container-query header layout.",
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Generic card carousel with 1/N tabular count, one-click Expand all toggle, borderless arrows, dot indicators, keyboard navigation, and horizontal-priority touch swipe.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -79,10 +108,25 @@
       ]
     },
     {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Base UI smooth disclosure panel with reduced-motion support.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Base UI modal dialog with generous G2 card corners and scroll support.",
+      "description": "Base UI modal dialog with generous G2 card corners, scroll support, and DialogDepthContext nested backdrop softening.",
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/utils",
@@ -98,10 +142,39 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Base UI interactive swipeable drawer & snap-point bottom sheet with live swipe-linked backdrop fade and rubber-band bleed.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drop-insertion-line",
+      "type": "registry:ui",
+      "title": "Drop Insertion Line",
+      "description": "Horizontal drag-and-drop insertion indicator with hollow leading ring for reorderable lists.",
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/drop-insertion-line.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drop-insertion-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Base UI floating menu with generous G2 shell and pill menu items.",
+      "description": "Base UI floating menu with generous G2 shell, custom anchor support, and concentric `rounded-[18px]` items.",
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
       "files": [
@@ -113,12 +186,72 @@
       ]
     },
     {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Borderless standalone-icon empty state composition primitives.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "floating-surface",
+      "type": "registry:ui",
+      "title": "Floating Surface Tokens",
+      "description": "Tier 2 & Tier 3 Floating Glass surface class constants (`FLOATING_SURFACE`, `FLOATING_TRAY_SURFACE`, `FLOATING_PICKER_SURFACE`, `FLOATING_ELEVATED_SURFACE`).",
+      "files": [
+        {
+          "path": "files/floating-surface.ts",
+          "type": "registry:ui",
+          "target": "components/ui/floating-surface.ts"
+        }
+      ]
+    },
+    {
+      "name": "glass-pill",
+      "type": "registry:ui",
+      "title": "Glass Pill Group",
+      "description": "Tier 1 Solid Glass 38px concentric capsule container (`GLASS_PILL_SURFACE` + `GlassPillGroup`) for floating toolbar buttons.",
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/glass-pill.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/glass-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Base UI PreviewCard popup styled with Anywhere UI popover tokens.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "True circular pill text input with `h-9 px-4` optical padding.",
+      "description": "True circular pill text input with `h-9 px-4` optical padding and automatic `<Field>` ID binding.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/field"
+      ],
       "files": [
         {
           "path": "files/input.tsx",
@@ -148,6 +281,24 @@
       ]
     },
     {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Flexible list row primitives (`Item`, `ItemGroup`, `ItemMedia`, `ItemContent`, `ItemActions`).",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "files/item.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/item.tsx"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -165,7 +316,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Base UI popover with subtle G2 corners.",
+      "description": "Base UI popover with subtle G2 corners and dark hairline ring.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
       "files": [
@@ -173,6 +324,38 @@
           "path": "files/popover.tsx",
           "type": "registry:ui",
           "target": "components/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Base UI progress bar with high-contrast monochrome track across all surfaces.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progressive-blur",
+      "type": "registry:ui",
+      "title": "Progressive Blur",
+      "description": "Tier 4 three-scale progressive soft-edge blur (`fine` 0.65px + `core` 2px + `halo` 30px + S-curve sRGB scrim) with 0..16px scroll reveal and zero-blur bottom scrim.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/soft-edge-scroll"
+      ],
+      "files": [
+        {
+          "path": "files/progressive-blur.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progressive-blur.tsx"
         }
       ]
     },
@@ -225,7 +408,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Slide-over drawer built on Base UI Dialog.",
+      "description": "Slide-over sheet built on Base UI Dialog.",
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/utils",
@@ -243,15 +426,15 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Collapsible console sidebar with pill menu items and mobile sheet drawer.",
+      "description": "Offcanvas collapsible sidebar with DOCK_EASE transitions, swipeable mobile Drawer (`data-base-ui-swipe-ignore`), and automatic route/breakpoint dismissal.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "lucide-react"],
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/utils",
         "anywhere-labs/anywhere-ui/use-mobile",
         "anywhere-labs/anywhere-ui/button",
+        "anywhere-labs/anywhere-ui/drawer",
         "anywhere-labs/anywhere-ui/input",
         "anywhere-labs/anywhere-ui/separator",
-        "anywhere-labs/anywhere-ui/sheet",
         "anywhere-labs/anywhere-ui/skeleton",
         "anywhere-labs/anywhere-ui/tooltip"
       ],
@@ -345,8 +528,11 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Multi-line text input with subtle G2 corners.",
-      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "description": "Multi-line text input with `field-sizing: content`, subtle G2 corners, and automatic `<Field>` ID binding.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/field"
+      ],
       "files": [
         {
           "path": "files/textarea.tsx",
@@ -359,7 +545,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Base UI pill tooltip.",
+      "description": "Base UI pill tooltip with optional `hideOnWindowsDesktop` top-bar control collision guard.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
       "files": [
@@ -367,6 +553,37 @@
           "path": "files/tooltip.tsx",
           "type": "registry:ui",
           "target": "components/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual List Window",
+      "description": "Zero-dependency fixed-row window virtualizer (`computeFixedWindowRange` + `useFixedWindowRange`) for large flat lists.",
+      "files": [
+        {
+          "path": "files/virtual-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/virtual-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "web-context-menu-host",
+      "type": "registry:ui",
+      "title": "Web Context Menu Host",
+      "description": "Accessible top-layer `popover=\"manual\"` context menu host with viewport clamping, submenus, and keyboard navigation.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/context-menu"
+      ],
+      "files": [
+        {
+          "path": "files/web-context-menu-host.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/web-context-menu-host.tsx"
         }
       ]
     }

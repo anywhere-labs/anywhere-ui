@@ -4,13 +4,65 @@
       "name": "utils",
       "type": "registry:lib",
       "title": "Class Name Utility",
-      "description": "clsx + tailwind-merge `cn()` helper.",
+      "description": "clsx + extendTailwindMerge `cn()` helper supporting custom `rounded-card` and `text-reading` / `text-display` / `text-heading` tokens.",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
           "path": "files/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "ime",
+      "type": "registry:lib",
+      "title": "IME Composition Guard",
+      "description": "Cross-browser IME-safe Enter helper (`isImeComposing` / `guardImeFormEnter`) covering Chrome, Firefox, Electron, and Safari.",
+      "files": [
+        {
+          "path": "files/ime.ts",
+          "type": "registry:lib",
+          "target": "lib/ime.ts"
+        }
+      ]
+    },
+    {
+      "name": "soft-edge-scroll",
+      "type": "registry:lib",
+      "title": "Soft-Edge Scroll Controller",
+      "description": "Shared per-scope controller for ProgressiveBlur 0..16px scroll reveal with native CSS Scroll-Driven Animations and passive rAF fallback.",
+      "files": [
+        {
+          "path": "files/soft-edge-scroll.ts",
+          "type": "registry:lib",
+          "target": "lib/soft-edge-scroll.ts"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-translucency",
+      "type": "registry:lib",
+      "title": "Desktop Translucent Sidebar Sync",
+      "description": "Document attribute synchronization and cold-start script builder for Desktop native translucent sidebars (macOS Vibrancy, Windows 11 Mica & Acrylic).",
+      "files": [
+        {
+          "path": "files/sidebar-translucency.ts",
+          "type": "registry:lib",
+          "target": "lib/sidebar-translucency.ts"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:lib",
+      "title": "Unified Context Menu Store",
+      "description": "Framework-light context menu dispatcher with top-layer web popover store and optional OS-native menu delegate registration.",
+      "files": [
+        {
+          "path": "files/context-menu.ts",
+          "type": "registry:lib",
+          "target": "lib/context-menu.ts"
         }
       ]
     },
@@ -24,6 +76,19 @@
           "path": "files/use-mobile.ts",
           "type": "registry:hook",
           "target": "hooks/use-mobile.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-panel-width",
+      "type": "registry:hook",
+      "title": "usePanelWidth Hook",
+      "description": "Draggable, clamped, localStorage-persisted panel width hook with double-click reset support.",
+      "files": [
+        {
+          "path": "files/use-panel-width.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-panel-width.ts"
         }
       ]
     },
@@ -45,9 +110,9 @@
     {
       "name": "theme",
       "type": "registry:style",
-      "title": "Anywhere UI Theme & Tokens",
-      "description": "Monochrome dark-first semantic color tokens, CJK HarmonyOS Sans SC + native Latin font stack, two-tier G2 corner geometry (`superellipse(1.35)` + round pills), and ViewTransition keyframes.",
-      "dependencies": ["@fontsource/caveat", "shadcn", "tw-animate-css"],
+      "title": "Anywhere UI v2 Theme & Tokens",
+      "description": "Monochrome dark-first semantic color tokens, 16-color entity dots, CJK HarmonyOS Sans SC + native Latin stack, two-tier G2 corner geometry, three-scale soft-edge CSS, Desktop translucent sidebar tokens, scroll-driven edge fades, @starting-style overlays, and ViewTransition keyframes.",
+      "dependencies": ["shadcn", "tw-animate-css"],
       "registryDependencies": [
         "anywhere-labs/anywhere-ui/utils",
         "anywhere-labs/anywhere-ui/harmonyos-font"
@@ -59,7 +124,7 @@
           "target": "app/globals.css"
         }
       ],
-      "docs": "Import `@fontsource/caveat/500.css`, `./harmonyos-sans-sc.css`, and `./globals.css` in `app/layout.tsx`."
+      "docs": "Import `./harmonyos-sans-sc.css` and `./globals.css` in `app/layout.tsx`."
     }
   ]
 }

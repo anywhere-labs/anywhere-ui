@@ -1,139 +1,53 @@
 ---
 name: anywhere-ui
-description: Design system rules, token discipline, geometry, typography, controls, content copywriting, TanStack Query guardrails, ViewTransition motion, and shadcn registry usage for Anywhere Labs web consoles and admin dashboards.
+description: Six-layer design system rules, Floating & Solid Glass materials, complete sidebar & 5-category page-flip architecture, typography, motion, craft guardrails, and shadcn registry usage for Anywhere Labs web consoles and workbenches.
 ---
 
-# Anywhere UI Design System
+# Anywhere UI v2 Design System
 
-Use this skill whenever creating or modifying web interfaces styled with **Anywhere UI** (Next.js + Tailwind CSS v4 + Base UI + shadcn). Full human-readable specification: `docs/design-system.md` (中文) / `docs/design-system.en.md` (English).
+Use this skill whenever designing, building, or reviewing web interfaces styled with **Anywhere UI** (Next.js + Tailwind CSS v4 + Base UI + shadcn). Full bilingual specification: `docs/design-system.md` (中文) / `docs/design-system.en.md` (English).
 
-## 1. Visual Philosophy & Surface Hierarchy
+## 1. Six-Layer Decision Router (Load On Demand)
 
-Anywhere UI is a calm, monochrome, dark-first console aesthetic (dark is the default theme; light is a full first-class sibling):
+Machine-checkable invariants live in `tests/design-discipline.test.ts`. Load only the reference module(s) relevant to your current task:
 
-- **Never hard-code hex colors in `.tsx` files.** Always use semantic CSS variable utilities (`bg-background`, `bg-card`, `bg-surface-raised`, `bg-surface-hover`, `bg-secondary`, `bg-popover`, `text-foreground`, `text-foreground-secondary`, `text-muted-foreground`, `border-border`, `border-border-strong`).
-- **Dark palette**:
-  - Canvas `--background`: `#000000` (pure black)
-  - Borderless card `--card`: `#141414`
-  - Raised surface / popover / sidebar active `--surface-raised` / `--popover` / `--sidebar-accent`: `#191919`
-  - Hover surface `--surface-hover` / `--accent`: `#252525`
-  - Secondary pill / active tile `--secondary`: `#262626`
-  - Wireframe border `--border-strong`: `#303030`
-- **Light palette**:
-  - Canvas `--background`: `oklch(1 0 0)` (`#ffffff`)
-  - Borderless card `--card`: `#f3f3f3`
-  - Raised surface `--surface-raised`: `#ececec`
-  - Secondary / hover `--secondary` / `--surface-hover`: `#e4e4e4`
-  - Sidebar canvas `--sidebar`: `oklch(0.985 0 0)`
-  - Sidebar active pill `--sidebar-accent`: `oklch(0.92 0 0)` (keeps clear contrast on `#fafafa` sidebar)
-- **Borderless surfaces**:
-  - Cards (`rounded-card bg-card`), theme selection tiles (`rounded-2xl bg-card`), nested value panels (`rounded-xl bg-background` inside `bg-card`), and user avatars (`UserAvatar`) are **borderless** — separated by tonal steps, never heavy borders.
-  - **Standalone icons are borderless**: never wrap a lone status/empty-state/hero icon inside a gray circular or square container (`rounded-full bg-surface-raised`). Render the icon cleanly at `size-6`–`size-8 stroke-[1.5] text-muted-foreground` (or `text-destructive` / `text-success`).
-  - **Icon-only action buttons** (pagination arrows, table row actions, copy button, mobile drawer trigger) use `variant="ghost"` (`size="icon-sm"` or `size="icon-xs"`), never boxed outlines.
+| Layer | Reference Module | Load When Deciding On |
+| --- | --- | --- |
+| **1 · Principles** | [`references/01-principles.md`](./references/01-principles.md) | Screen kickoff, borderless hierarchy, 95/5 color quota, bespoke Wordmark boundaries, Workbench vs Console density, feature friction audit |
+| **2 · Layout** | [`references/02-layout.md`](./references/02-layout.md) | Page archetypes, 3-column workbench, resizable offcanvas sidebar, adaptive `Dock`, `SplitDialog`, 5-category page-flip structure, Z-axis layers |
+| **3 · Content** | [`references/03-content.md`](./references/03-content.md) | 6-step app type scale, CJK/Latin mix, `DetailCard`/`DetailList`, 3-question sentence audit, tri-state copy (loading/empty/error), bilingual wrapping |
+| **4 · Components & Glass** | [`references/04-components-and-solid-glass.md`](./references/04-components-and-solid-glass.md) | 4-tier Floating & Solid Glass, Desktop translucent sidebar, 8 overlay types, control selection, two-tier `corner-shape` & concentric math |
+| **5 · Motion** | [`references/05-motion.md`](./references/05-motion.md) | 2×2 motion matrix, 4 physical axioms, exact timing/curves & reduced-motion rules for all 5 page-flip categories |
+| **6 · Craft & Polish** | [`references/06-craft-and-polish.md`](./references/06-craft-and-polish.md) | Optical alignment, 6-state loop, IME Enter guard, Browser/OS defense library (iOS 16px, Chrome 144, Backdrop Root, Next 16 title), pre-ship audit |
 
-## 2. Typography (Mixed Latin + CJK)
+## 2. Always-Active Redlines
 
-- **English / Latin / digits**: keep the native system stack — `"SF Pro Text"` / `"SF Pro Display"` on Apple, `"Segoe UI"` on Windows.
-- **Chinese (Simplified Chinese / CJK punctuation)**: use self-hosted variable **HarmonyOS Sans SC** (`@luzixu/harmonyos-sans`, variable weight `40 900`), loaded via `app/harmonyos-sans-sc.css` containing **only** the CJK/punctuation WOFF2 subsets (`sc-*`) and **omitting** the Latin `font-text-*` slice.
-- Place `"HarmonyOS Sans SC"` **before** `"SF Pro Text"` / `-apple-system` in `--font-sans` and `--font-display`:
-  - ASCII/Latin glyphs do not match `"HarmonyOS Sans SC"`'s `unicode-range`, so English falls straight through to native SF Pro / Segoe UI (and pure English pages download 0 bytes of CJK fonts).
-  - Chinese glyphs match `"HarmonyOS Sans SC"` immediately, preventing macOS `-apple-system` from intercepting CJK with PingFang SC.
-- **Monospace discipline (`font-mono`)**: reserve strictly for operator/developer identifiers (admin claim keys, client IDs, slugs, callback URIs, JSON editors, `CopyableValue`). Use `tabular-nums` for all quotas, counts, pagination indices, and timestamps.
+1. **Monochrome load-bearing, semantic tokens only**: ~95% pure monochrome (`#000000`/`#141414`/`#191919`/`#252525` dark default; `#ffffff`/`#f3f3f3`/`#ececec`/`#e4e4e4` first-class light). Zero hard-coded hex colors or raw Tailwind palette classes (`bg-blue-500`) in `.tsx`.
+2. **Borderless baseline**: Cards (`rounded-card bg-card`), avatars, theme tiles, and standalone icons are borderless (never wrap lone icons in gray circles); icon-only buttons use `variant="ghost"`. Reserve borders for `outline` controls/inputs, same-tone seams, and floating glass rims.
+3. **Bespoke Wordmark slot**: Every product must craft its own Wordmark in `components/brand-wordmark.tsx` (`BrandMark`). Shell contract only: sharp `currentColor` legibility on pure black/white, zero hover/selected pill background, placed beside (never inside) the mobile drawer trigger, and never clipped by `truncate`/`overflow-hidden`.
+4. **Strict type scale & mixed CJK/Latin**: App UI uses only 6 sizes — `12px` (`text-xs`, meta only), `14px` (`text-sm`), `15px` (`text-reading`, auto `16px` on iOS), `16px` (`text-base`), `18px` (`text-lg`), `24px` (`text-2xl`) — plus `text-display` / `text-heading` exclusively for public/onboarding hero headlines. Zero arbitrary sizes (`text-[11px]`, `text-[13px]`). CJK uses CJK-only `HarmonyOS Sans SC`; Latin/digits stay on native `SF Pro` / `Segoe UI` with `tabular-nums`.
+5. **Two-tier corners & `cn()` merging**: Multi-line containers use `corner-shape: superellipse(1.35)` (`rounded-card` ≈ 31.2px); circles & single-line pills (`[class*="rounded-full"]`, never `[class*="-full"]`) stay `corner-shape: round`. Keep `card`, `reading`, `display`, and `heading` registered in `extendTailwindMerge` (`lib/utils.ts`).
+6. **Floating & Solid Glass boundaries**: Flat document cards, tables, and routine dialogs/popovers/menus stay opaque (`bg-card` / `bg-popover`). Reserve 4-tier glass strictly for floating chrome (`GlassPillGroup`, `FLOATING_SURFACE` tiers, `StatusCapsule`, 3-scale top `ProgressiveBlur` with zero-blur bottom scrim). Never put `opacity < 1` or `transform` on a `ProgressiveBlur` ancestor.
+7. **Sidebar & 5-category page-flip discipline**:
+   - Desktop sidebars fold to `0px` (`collapsible="offcanvas"`) with floating `SidebarReopen` (no 48px icon rail), resize via `ResizeHandle`, switch to swipeable `Drawer` (`data-base-ui-swipe-ignore="y"`) on mobile, and flip sub-domains via `SidebarFlipTrack`.
+   - Never apply `<ViewTransition>` blindly to every route: high-frequency Workbenches switch in **0ms**; low-frequency Consoles use directional `<ViewTransition>` (`NAV_STILL` in mobile drawers).
+8. **Human-first data, cache & IME safety**: Never expose raw field keys or internal slugs to end users (use `DetailCard`/`DetailList`). Export one canonical TanStack Query hook per shared `queryKey`. Guard every custom Enter submit with `isImeComposing` (`lib/ime.ts`).
 
-## 3. Two-Tier Corner Geometry (`corner-shape`)
-
-- Base radius scale: `--radius: 0.75rem` (12px), `--radius-card-max: 32px`, `--radius-card: min(var(--radius-4xl), var(--radius-card-max))` (~31.2px).
-- Under `@supports (corner-shape: superellipse(1.35))`:
-  1. **Multi-line rounded rectangles** (cards, dialogs, popovers, multi-item menus, textareas, tiles, card skeletons) use `corner-shape: superellipse(1.35)` (subtle G2-continuous smoothing — never boxy `squircle` / `superellipse(2)`).
-  2. **Circles & capsules/pills** (`[class*="rounded-full"]`, `button`, `input`, single-line `input-group`, `badge`, `switch`, `switch-thumb`, `sidebar-menu-button`, pill `tabs-list`/`tabs-trigger`, `user-avatar`, `avatar`, `radio-group-*`) MUST remain strictly `corner-shape: round`. Symmetric `superellipse(K > 1)` flattens vertical capsule end-caps into rounded rectangles.
-  3. **Never write `[class*="-full"]`** in CSS selectors — it accidentally matches `w-full` and `h-full`. Always write `[class*="rounded-full"]`.
-- `Skeleton` defaults to `rounded-card` (override to `rounded-full` for single-line text/button skeletons and `rounded-2xl` for table row skeletons).
-
-## 4. Controls & Information Display Patterns
-
-- **Pill Buttons** (`components/ui/button.tsx`):
-  - Two primary visual hierarchies:
-    - **Emphasized**: `variant="default"` (`bg-foreground text-background`) — solid high-contrast pill for the single primary action.
-    - **Non-emphasized wireframe**: `variant="outline"` (`border-border-strong bg-transparent text-foreground hover:bg-surface-raised`) — calm pill for secondary actions and quick-filter chips.
-  - Optical pill padding: `sm` = `h-8 px-4`, `default` = `h-9 px-4`, `lg` = `h-10 px-5`, matching `Input` (`h-9 px-4`) and `Badge` (`h-5 px-2.5`).
-  - Use `nativeButton={false}` whenever passing `render={<Link ... />}` to Base UI `Button`.
-- **Pill-in-Pill Switch** (`components/ui/switch.tsx`, adapted from shadcn `base-luma`):
-  - `44×20` track (`h-5 w-11`) with `24×16` pill thumb (`h-4 w-6`, checked translate `translate-x-[calc(100%-8px)]`).
-  - Checked/unchecked contrast on pure black dark canvas: checked track `bg-foreground`, checked thumb `bg-background dark:bg-secondary`; unchecked track `bg-input dark:bg-surface-raised`, unchecked thumb `bg-secondary dark:bg-muted-foreground`.
-- **Single-Select Dropdown**: prefer `DropdownSelect` (`components/dropdown-select.tsx`) over native `<select>` for consistent pill trigger + floating menu styling.
-- **Confirmation**: destructive actions go through `ConfirmDialog` (`components/console/confirm-dialog.tsx`).
-- **Detail & Entitlement Cards (`DetailCard` / `DetailList` in `components/console/detail-list.tsx`)**:
-  - Render plans, quotas, entitlements, and structured account attributes inside a borderless `rounded-card bg-card p-6` card with hairline-divided `<dl>` rows: human-readable localized title + rich multi-line explanation on the left, right-aligned `font-semibold tabular-nums` value with localized unit on the right, stacking cleanly on mobile.
-
-## 5. Console Chrome & Information Architecture
-
-- **Top Sidebar Wordmark (`SectionSwitcher`)**:
-  - Must **never** show a hover/selected pill background (`hover:bg-sidebar-accent` is forbidden on the wordmark). Only clicking triggers the console-switcher popover (or navigates home when there is only one section).
-  - Keyboard accessibility (`focus-visible:ring-2 focus-visible:ring-sidebar-ring`) remains intact.
-- **Mobile Top Bar (`CollapsedNavBar`)**:
-  - The sidebar expand trigger (`PanelLeftIcon`) is a **standalone ghost icon button** (`Button variant="ghost" size="icon-sm"`).
-  - The `BrandWordmark` sits beside it as a separate, non-button sibling with zero hover/selected background.
-- **Sidebar Grouping & Footer Account Switcher (`AccountSwitcher`)**:
-  - Keep `Home` (`/account`) in its own standalone top group with no section label; place dedicated `Profile` and `Plan` pages cleanly under the `Account` group.
-  - Keep domain pages strictly non-overlapping (e.g., `Security` owns credentials, passkeys, 2FA, sessions, activity & deletion; `Connected accounts` owns OAuth provider linking only).
-  - Place the signed-in account pill at the **bottom of the sidebar footer** (`AccountSwitcher`) replacing any standalone Sign Out button — clicking opens an upward floating menu (`side="top"`) to switch accounts, add another account, sign out, or sign out of all accounts.
-  - When an `Appearance` page already controls display language, do not duplicate a separate language selector in the sidebar footer (keep language switching in `SignInShell`'s top-right header for signed-out visitors).
-- **Conditional Navigation**:
-  - Hide domain sections (e.g., Organizations) completely from the sidebar, quick pills, and home search when the user has no access or belongs to zero items.
-- **Account Home (`/account`)**:
-  - Centered editorial hero (avatar with edit pencil, plan pill badge, display name, email), working `/` keyboard-shortcut search pill with floating pill results, wireframe quick-action pills, a single borderless `rounded-card bg-card` contextual spotlight card, and a quiet privacy footer.
-- **Sign-In, SSO & Onboarding (`SignInShell`)**:
-  - Clean centered heading (`Sign in` / `登录` — avoid long redundant subtitles when obvious), `animate-in duration-700 fade-in slide-in-from-bottom-3`.
-  - **Method hierarchy**: primary recommended method uses a filled `default` pill at the top; secondary methods (Passkey, monochrome `ProviderIcon` OAuth/OIDC buttons including `AnywhereIcon`) sit below `OrDivider` as `outline` pills.
-  - **Compact footer**: place `footer` directly under the action block (`mt-6`) with a bottom `h-16` spacer rather than pinning it to the viewport bottom.
-  - **One decision per step & gated disclosure**: split multi-step onboarding into one decision per screen, and hide sensitive next-step inputs (such as password fields) until prerequisite verification (e.g. email OTP via `CodeInput` + `useCooldown`) succeeds.
-  - **First-party Agents Anywhere SSO-only apps** (e.g. Tokens Anywhere, Agents Anywhere): show a single filled `default` pill CTA (`<AnywhereIcon />` + `Sign in with Agents Anywhere` / `使用 Agents Anywhere 登录`) redirecting to `https://account.agents-anywhere.com` via OIDC PKCE — omit local password/sign-up/reset/2FA forms, and pass `manageAccountHref="https://account.agents-anywhere.com/account"` to `AccountSwitcher`.
-  - **Standalone flow switching**: use `InlineAccountSwitcher` on sidebar-free flows (consent, invites, verification) to switch accounts without signing out.
-
-## 6. Content, Copywriting, Brand Assets & State Guardrails
-
-- **Never expose raw technical keys to end users**:
-  - End-user plan/entitlement/settings pages MUST NEVER display raw dotted field keys (e.g. `aa.drive_quota_mb`) or raw technical slugs (e.g. `free`) as badges or subtitles.
-  - Always resolve human-friendly, rich, localized titles, descriptions, and localized units (ideally runtime-configurable by admins in the Admin console, where technical claim keys remain visible strictly to operators).
-- **Sub-product titles vs. unified wordmark & adaptive favicons**:
-  - Sub-products may use their specific product name in `<title>` and copy (e.g. `Anywhere Account` / `Anywhere 账户`) while keeping the unified `Agents Anywhere` SVG wordmark in headers and emails (`BrandWordmark` official-name allowlist).
-  - Use adaptive `public/favicon.svg` (inline `prefers-color-scheme`) + `favicon-{dark,light}-mode.png` + `apple-touch-icon.png`.
-- **Conversational Chinese placeholders & hints**: prefer natural polite prompts (e.g. `"我们应该如何称呼您"`, `"您的密码应该至少有 8 位"`) over literal translations or preachy multi-clause hints.
-- **Next.js 16 `<DocumentTitle>` guardrail**: wrap `<DocumentTitle>` in `<Suspense>` inside `Providers` and use `MutationObserver` on `document.head` so streaming metadata reconciliation never reverts localized client titles.
-- **Transactional emails**: follow `docs/email-design.md` / `docs/email-design.en.md` (`#000000` canvas, `#141414` borderless card, `@3x` static `wordmark-{dark,light}.png`, stacked bilingual copy, and exact `YYYY-MM-DD HH:MM:SS (UTC+8)` expiration timestamps).
-- **Bilingual parity**: update both `en` and `zh-CN` dictionaries together with identical keys and `{placeholder}` sets (`tests/i18n.test.ts`).
-- **TanStack Query cache-shape safety**:
-  - Export **one canonical hook per shared `queryKey`** (in `lib/queries.ts` or `lib/session.ts`) instead of duplicating inline `useQuery` calls across pages.
-  - Never return a wrapped object (`{ items }`) on one route and an unwrapped array (`items[]`) on another under the same `queryKey` (statically enforced by `tests/design-discipline.test.ts`).
-
-## 7. ViewTransition Motion
-
-- Use React `<ViewTransition>` via `PageTransition` (`components/console/page-transition.tsx`) and `useRevealInTransition` (`components/console/use-reveal-in-transition.ts`):
-  - `console-enter` (420ms): mounting the console shell after sign-in or reload (wrap gate reveal with `useRevealInTransition` so the mount happens inside `startTransition`).
-  - `page-rise` (360ms): navigating between sidebar pages inside the same console section.
-  - `nav-forward` / `nav-back` (320ms): switching between console hierarchy levels (`account` ↔ `org` ↔ `admin`).
-  - `NAV_STILL`: links inside the mobile drawer so snapshots never bleed through the closing sheet.
-- Respect `prefers-reduced-motion: reduce` on all keyframes and view transitions.
-
-## 8. Installing Components via shadcn GitHub Registry
+## 3. Installing via shadcn GitHub Registry
 
 ```bash
-# Full console kit (theme + UI primitives + console components including DetailList)
-npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-console
-
-# Base theme + core pill primitives
-npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-base
-
-# AI guardrails (AGENTS.md + SKILL.md + design-discipline.test.ts)
-npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-ai-kit
-
-# Individual primitives or console modules
-npx shadcn@latest add anywhere-labs/anywhere-ui/button
-npx shadcn@latest add anywhere-labs/anywhere-ui/switch
-npx shadcn@latest add anywhere-labs/anywhere-ui/detail-list
-npx shadcn@latest add anywhere-labs/anywhere-ui/data-table
-npx shadcn@latest add anywhere-labs/anywhere-ui/document-title
-npx shadcn@latest add anywhere-labs/anywhere-ui/code-input
-npx shadcn@latest add anywhere-labs/anywhere-ui/provider-icon
-npx shadcn@latest add anywhere-labs/anywhere-ui/inline-account-switcher
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-base        # Theme tokens, CJK font, core UI primitives
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-console     # ConsoleShell, AccountSwitcher, DataTable, FormLayout, DetailList, SignInShell
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-glass       # GlassPillGroup, FLOATING_SURFACE tiers, ProgressiveBlur, StatusCapsule
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-workbench   # Drawer, Dock, ResizeHandle, SplitDialog, SidebarFlipTrack, SidebarReopen, Carousel & extras
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-onboarding  # One-time narrative SlideFrame & RevealText
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-ai-kit      # AGENTS.md, SKILL.md, 6 reference modules & design-discipline.test.ts
 ```
+
+## 4. Pre-Ship Verification Gate
+
+1. **Automated checks**: `corepack yarn typecheck && corepack yarn lint && corepack yarn test && corepack yarn build`.
+2. **Finished-screenshot defect hunt**: Render the real app across **Dark + Light × Desktop + Mobile** and inspect screenshots to actively hunt for visual defects — wrong visual center of gravity, overstuffed or barren areas, visual clutter, broken alignment/rhythm, clipping/wrapping bugs, colliding chrome/occlusion, and dark/light contrast fade-out (full 7-point checklist in [`references/06-craft-and-polish.md`](./references/06-craft-and-polish.md#7-pre-ship-verification-loop)). Fix every flaw you find and re-capture.
+3. **User-seat review (mandatory)**: Step out of builder mode and interrogate every change:
+   - **Every feature built**: Is it immediately intuitive? Can it be simpler? What friction or obstacles remain?
+   - **Every sentence written**: Does it matter to the user's current task context? Is it truly necessary? Could any phrasing create doubt or hesitation?

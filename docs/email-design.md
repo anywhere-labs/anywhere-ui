@@ -26,12 +26,11 @@
 
 ## 2. 品牌 Wordmark 静态资产（`@3x` PNG）
 
-主流邮件客户端（Gmail、Apple Mail、Outlook、QQ 邮箱、网易邮箱）大多屏蔽内联 `<svg>` 与 `@font-face` 自定义 Web 字体，因此邮件顶部品牌标识**禁止**使用 SVG 或 `@fontsource/caveat`，统一使用预渲染的 **3x 高清透明背景 PNG**：
+主流邮件客户端（Gmail、Apple Mail、Outlook、QQ 邮箱、网易邮箱）大多屏蔽内联 `<svg>` 与 `@font-face` 自定义 Web 字体，因此邮件顶部品牌标识**禁止**使用内联 SVG 或自定义 Web 字体，统一由各产品从自身的专属 Wordmark 预渲染为 **3x 高清透明背景 PNG**：
 
-- 暗色画布用白色字标：`public/email/wordmark-dark.png`（实际像素按 3x 导出，展示尺寸 `width="158" height="25"`）
+- 暗色画布用白色字标：`public/email/wordmark-dark.png`（实际像素按 3x 导出，保持清晰比例）
 - 浅色备用字标：`public/email/wordmark-light.png`
-- 自托管或第三方更换 `brand_name` 时，自动回退为加粗无衬线文本（`15px; font-weight: 600; color: #fafafa`）。
-- 子产品（如 `Anywhere 账户` / `Anywhere Account`、`Anywhere Auth`）邮件顶部统一保留 `Agents Anywhere` 预设 Wordmark。
+- 自托管或未提供定制图片时，自动回退为加粗无衬线文本（`15px; font-weight: 600; color: #fafafa`）。
 
 ---
 

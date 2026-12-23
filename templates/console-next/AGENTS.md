@@ -1,26 +1,26 @@
-# Anywhere UI Console — Agent Guidelines
+# Anywhere UI Console & Workbench — Agent Guidelines
 
-This project was scaffolded with **Anywhere UI** (Next.js 16 + Tailwind CSS v4 + Base UI + shadcn + TanStack Query).
+This project was scaffolded with **Anywhere UI v2** (Next.js 16 + Tailwind CSS v4 + Base UI + shadcn + TanStack Query).
 
-Read [`.agents/skills/anywhere-ui/SKILL.md`](./.agents/skills/anywhere-ui/SKILL.md) before adding or modifying UI components.
+Read [`.agents/skills/anywhere-ui/SKILL.md`](./.agents/skills/anywhere-ui/SKILL.md) (and load the matching deep module under `.agents/skills/anywhere-ui/references/01..06-*.md`) before adding or modifying UI components.
 
-## Business Integration Points (Only 3 Files to Replace)
+## Customization & Business Integration Points
 
 1. `lib/config.ts`: Set `brandName`, `description`, `defaultLocale`, and `enableAdminConsole`.
-2. `lib/session.ts`: Implement `AuthAdapter` against your backend auth API / OIDC BFF and replace `export const authAdapter`.
-3. `lib/items-store.ts`: Replace demo queries/mutations with your real API client (and add your domain routes under `app/admin/` or `app/account/`).
+2. `components/brand-wordmark.tsx`: Replace the starter fallback in `BrandMark` with your product's own bespoke monochrome Wordmark (custom SVG logotype, symbol + wordmark lockup, or distinctive lettering calibrated for pure `#000000` / `#ffffff`).
+3. `lib/session.ts`: Implement `AuthAdapter` against your backend auth API / OIDC BFF and replace `export const authAdapter`.
+4. `lib/items-store.ts`: Replace demo queries/mutations with your real API client (and add domain routes under `app/account/`, `app/admin/`, or `app/workbench/`).
 
 ## Design Guardrails (Verified by `tests/design-discipline.test.ts`)
 
-- **Semantic color tokens only**: no hard-coded hex colors in `.tsx` files (except `viewport.themeColor` in `app/layout.tsx`).
-- **Typography**: `"HarmonyOS Sans SC"` (CJK-only variable subsets from `@luzixu/harmonyos-sans`) precedes `"SF Pro Text"` / `"SF Pro Display"` / `"Segoe UI"` so Chinese uses HarmonyOS Sans while English stays on native SF Pro / Segoe UI.
-- **Two-tier corners**: multi-line rectangles use `corner-shape: superellipse(1.35)` with `--radius-card` (~31px); circles and pills (`[class*="rounded-full"]`, buttons, inputs, badges, switches, sidebar pills, pill tabs, avatars) stay strictly `corner-shape: round`. Never use `[class*="-full"]`.
-- **Borderless discipline**: cards (`rounded-card bg-card`), theme tiles, avatars, standalone icons (no gray circle box behind lone icons), and icon-only buttons (`variant="ghost"`).
-- **Wordmark & mobile top bar**: sidebar wordmark (`SectionSwitcher`) never paints a hover background; mobile `CollapsedNavBar` keeps the sidebar trigger as a standalone ghost icon button beside the hover-free wordmark.
-- **User-facing copy & DetailCard**: never expose raw dotted claim keys or internal slugs on end-user pages; render plans/quotas/attributes with `DetailCard` / `DetailList` using rich localized titles, descriptions, and units.
-- **First-party SSO & DocumentTitle**: for Agents Anywhere SSO-only apps, use `<AnywhereIcon />` on a single `default` pill redirecting to `https://account.agents-anywhere.com` and pass `manageAccountHref` to `AccountSwitcher`. Keep `<DocumentTitle>` mounted inside `Providers` so Next.js 16 streaming metadata never reverts localized titles.
-- **Query cache consistency**: export one canonical TanStack Query hook per shared `queryKey` so different routes never cache incompatible payload shapes under the same key.
-- **Bilingual parity**: update both `lib/locales/en.ts` and `lib/locales/zh-CN.ts` together (`tests/i18n.test.ts` verifies exact key and placeholder parity).
+- **Semantic color tokens only**: no hard-coded hex colors or raw Tailwind palette classes (`bg-blue-500`, etc.) in `.tsx` files (except `viewport.themeColor` in `app/layout.tsx`).
+- **Strict 6-step type scale & typography**: `12px`/`14px`/`15px` (`text-reading`)/`16px`/`18px`/`24px` only — no arbitrary `text-[11px]`/`text-[13px]` sizes (tiny avatar initials exempt). CJK uses self-hosted `"HarmonyOS Sans SC"` ahead of native `"SF Pro"` / `"Segoe UI"`.
+- **Two-tier corners & `cn()` merging**: multi-line containers use `corner-shape: superellipse(1.35)` (`rounded-card`); circles and single-line pills (`[class*="rounded-full"]`, never `[class*="-full"]`) stay strictly `corner-shape: round`. Keep `extendTailwindMerge` in `lib/utils.ts`.
+- **Borderless discipline**: cards (`rounded-card bg-card`), theme tiles, avatars, standalone icons (no gray circle box), and icon-only buttons (`variant="ghost"`).
+- **Floating & Solid Glass**: flat cards and routine modals/menus stay opaque; reserve glass strictly for `GlassPillGroup`, `FLOATING_SURFACE` tiers, `StatusCapsule`, and top `ProgressiveBlur` (bottom edges keep zero blur).
+- **Wordmark & mobile top bar**: sidebar wordmark (`SectionSwitcher`) never paints a hover background; mobile `CollapsedNavBar` keeps the sidebar trigger separate from `<BrandMark>`; never wrap `<BrandMark>` in `truncate`/`overflow-hidden`.
+- **Sidebar & 5-category page flips**: offcanvas `0px` collapse with `SidebarReopen`, `SidebarFlipTrack`, adaptive `Dock`, `SplitDialog`, `Carousel`, and `SlideFrame`. High-frequency Workbenches switch in **0ms** (`PageTransition disabled`); low-frequency Consoles use directional `<ViewTransition>` (`NAV_STILL` in mobile drawers).
+- **IME, copy & query safety**: guard custom Enter submits with `isImeComposing`; never expose raw technical keys to end users (`DetailCard`/`DetailList`); export one canonical TanStack Query hook per shared `queryKey`; keep `en` and `zh-CN` in exact parity (`tests/i18n.test.ts`).
 
 ## Adding More Anywhere UI Components
 

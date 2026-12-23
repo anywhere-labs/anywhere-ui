@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { BrandWordmark } from "@/components/brand-wordmark"
+import { BrandMark } from "@/components/brand-wordmark"
 
 /**
  * The sign-in pages' frame: brand wordmark at the top left (hover-free),
@@ -29,7 +29,7 @@ export function SignInShell({
           href={homeHref}
           className="inline-flex h-8 items-center rounded-full px-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <BrandWordmark size="sm" name={brandName} />
+          <BrandMark size="sm" name={brandName} />
         </Link>
         {headerEnd}
       </header>

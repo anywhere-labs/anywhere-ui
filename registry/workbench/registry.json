@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "name": "resize-handle",
+      "type": "registry:component",
+      "title": "Resize Handle",
+      "description": "Draggable panel edge separator supporting pointer drag, Shift/Arrow keyboard steps, Home/double-click reset, and drag shield.",
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/resize-handle.tsx",
+          "type": "registry:component",
+          "target": "components/workbench/resize-handle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:component",
+      "title": "Adaptive Right Dock",
+      "description": "Three-state right panel (`push` <-> `overlay` preserving React tree -> optional mobile bottom `Drawer`) with `DOCK_EASE` transitions and left-edge resize handle.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/use-mobile",
+        "anywhere-labs/anywhere-ui/use-panel-width",
+        "anywhere-labs/anywhere-ui/drawer",
+        "anywhere-labs/anywhere-ui/resize-handle"
+      ],
+      "files": [
+        {
+          "path": "files/dock.tsx",
+          "type": "registry:component",
+          "target": "components/workbench/dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-dialog",
+      "type": "registry:component",
+      "title": "Split Dialog",
+      "description": "Large multi-section settings modal: scope-grouped left rail on desktop and full-screen list -> detail drill-down on phones.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/use-mobile",
+        "anywhere-labs/anywhere-ui/button",
+        "anywhere-labs/anywhere-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "files/split-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/workbench/split-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-split-pane",
+      "type": "registry:component",
+      "title": "Resizable Split Pane",
+      "description": "Two-pane borderless card split container with persisted draggable divider that stacks cleanly below `lg`.",
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/use-panel-width",
+        "anywhere-labs/anywhere-ui/resize-handle"
+      ],
+      "files": [
+        {
+          "path": "files/resizable-split-pane.tsx",
+          "type": "registry:component",
+          "target": "components/workbench/resizable-split-pane.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-reopen",
+      "type": "registry:component",
+      "title": "Sidebar Reopen Capsule",
+      "description": "Floating or inline Solid Glass `GlassPillGroup` appearing when the offcanvas sidebar is collapsed.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "anywhere-labs/anywhere-ui/utils",
+        "anywhere-labs/anywhere-ui/button",
+        "anywhere-labs/anywhere-ui/glass-pill",
+        "anywhere-labs/anywhere-ui/sidebar",
+        "anywhere-labs/anywhere-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "files/sidebar-reopen.tsx",
+          "type": "registry:component",
+          "target": "components/workbench/sidebar-reopen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-flip-track",
+      "type": "registry:component",
+      "title": "Sidebar Flip Track",
+      "description": "200% GPU-composited two-pane horizontal sidebar flipper (`240ms DOCK_EASE`) with retained exit preservation, off-screen `inert` isolation, independent scroll memory, and unified back header.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/sidebar-flip-track.tsx",
+          "type": "registry:component",
+          "target": "components/workbench/sidebar-flip-track.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-slides",
+      "type": "registry:component",
+      "title": "Narrative Onboarding Slides",
+      "description": "One-time full-screen directional onboarding step frame (`SlideFrame`, punctuation-grouped `RevealText`, and `onboarding.css`).",
+      "registryDependencies": ["anywhere-labs/anywhere-ui/utils"],
+      "files": [
+        {
+          "path": "files/onboarding/reveal-text.tsx",
+          "type": "registry:component",
+          "target": "components/onboarding/reveal-text.tsx"
+        },
+        {
+          "path": "files/onboarding/slide-frame.tsx",
+          "type": "registry:component",
+          "target": "components/onboarding/slide-frame.tsx"
+        },
+        {
+          "path": "files/onboarding/onboarding.css",
+          "type": "registry:file",
+          "target": "components/onboarding/onboarding.css"
+        }
+      ]
+    }
+  ]
+}

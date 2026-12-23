@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useId, useRef, useState } from "react"
 
-import { BrandWordmark } from "@/components/brand-wordmark"
+import { BrandMark } from "@/components/brand-wordmark"
 import {
   ForwardIndicator,
   NAV_FORWARD,
@@ -63,7 +63,7 @@ export function SectionSwitcher({
 
   const brand = (
     <>
-      <BrandWordmark size="sm" name={brandName} />
+      <BrandMark size="sm" name={brandName} />
       {badge && (
         <span className="min-w-0 truncate text-xs font-medium text-muted-foreground">
           {badge}

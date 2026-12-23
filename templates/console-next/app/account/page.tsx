@@ -2,8 +2,10 @@
 
 import {
   ArrowRight,
+  Component,
   Layers,
   Palette,
+  PanelLeft,
   Pencil,
   Search,
   ShieldCheck,
@@ -18,7 +20,9 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import {
   ADMIN_HOME,
   APPEARANCE_PATH,
+  GALLERY_PATH,
   PROFILE_PATH,
+  WORKBENCH_PATH,
 } from "@/components/console/app-console"
 import { NAV_FORWARD } from "@/components/console/page-transition"
 import { UserAvatar } from "@/components/console/user-avatar"
@@ -58,6 +62,22 @@ const SEARCH_ENTRIES: readonly SearchEntry[] = [
     keywords: "theme dark light system language chinese english 外观 主题 深色 浅色 语言 中文 英文",
   },
   {
+    id: "gallery",
+    href: GALLERY_PATH,
+    icon: Component,
+    title: "account.home.item.gallery",
+    description: "account.home.item.galleryDesc",
+    keywords: "gallery glass blur carousel drawer split dialog components 画廊 玻璃 柔边 翻页 组件",
+  },
+  {
+    id: "workbench",
+    href: WORKBENCH_PATH,
+    icon: PanelLeft,
+    title: "account.home.item.workbench",
+    description: "account.home.item.workbenchDesc",
+    keywords: "workbench dock sidebar flip resize split pane 工作台 侧边栏 面板 翻页",
+  },
+  {
     id: "admin",
     href: ADMIN_HOME,
     icon: ShieldCheck,
@@ -75,6 +95,8 @@ const QUICK_PILLS: readonly {
 }[] = [
   { label: "account.home.pill.profile", href: PROFILE_PATH },
   { label: "account.home.pill.appearance", href: APPEARANCE_PATH },
+  { label: "account.home.pill.gallery", href: GALLERY_PATH },
+  { label: "account.home.pill.workbench", href: WORKBENCH_PATH },
   { label: "account.home.pill.admin", href: ADMIN_HOME, adminOnly: true },
 ]
 
@@ -220,7 +242,7 @@ export default function AccountHomePage() {
                 <X />
               </Button>
             ) : (
-              <kbd className="hidden rounded-full bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline-block">
+              <kbd className="hidden rounded-full bg-background px-2 py-0.5 font-mono text-xs text-muted-foreground sm:inline-block">
                 /
               </kbd>
             )}

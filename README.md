@@ -1,21 +1,21 @@
-# Anywhere UI
+# Anywhere UI v2
 
 [English](./README.en.md) · **简体中文**
 
-**Anywhere UI** 是 Anywhere Labs 的 Web 设计系统、shadcn GitHub Source Registry 与一键管理后台脚手架，沉淀自 `Agents Anywhere`、`Tokens Anywhere` 与统一认证中心的控制台视觉规范。
+**Anywhere UI v2** 是 Anywhere Labs 的 6 层 Web 设计系统、公开 shadcn GitHub Source Registry 与一键控制台/工作台脚手架。内置极简纯黑白灰视觉体系、**悬浮与固态玻璃（Floating & Solid Glass）**、完整侧边栏与 **5 类翻页体系**、实时交互组件画廊（`/account/gallery`）与固定视口工作台样例（`/workbench`），以及可按需加载的 6 层 AI Agent Skill 与自动化设计护栏。
 
-## 一键初始化完整管理后台项目
+## 一键初始化完整项目
 
 无需预先安装全局 CLI，直接执行：
 
 ```bash
-npx github:anywhere-labs/anywhere-ui my-console
+npx github:anywhere-labs/anywhere-ui my-workspace
 ```
 
 支持交互式向导或非交互参数：
 
 ```bash
-npx github:anywhere-labs/anywhere-ui my-console \
+npx github:anywhere-labs/anywhere-ui my-workspace \
   --brand "My Workspace" \
   --locale zh-CN \
   --yes
@@ -25,48 +25,56 @@ npx github:anywhere-labs/anywhere-ui my-console \
 
 | 参数 | 说明 |
 | --- | --- |
-| `--brand <name>` | 设置侧边栏 Wordmark 与页面标题（默认 `"Agents Anywhere"`） |
+| `--brand <name>` | 设置默认标题与 Wordmark 槽位名称（默认 `"My Workspace"`） |
 | `--slug <name>` | 设置 `package.json` 的包名 |
 | `--locale <en\|zh-CN>` | 设置默认兜底语言（浏览器仍会自动识别 `zh-CN` / `en`） |
-| `--no-admin` | 仅保留个人账户控制台，省略 `/admin` 管理模块 |
+| `--no-admin` | 仅保留个人账户与演示页面，省略 `/admin` 管理模块 |
 | `--no-install` | 跳过 `corepack yarn install` |
 | `--no-git` | 跳过 `git init` |
 | `-y, --yes` | 跳过交互提问 |
 
-### 接入真实业务只需替换 3 个文件
+### 接入真实业务与品牌识别（4 个入口文件）
 
-生成后的项目立即可运行（`corepack yarn dev`），内置本地演示会话与 CRUD 数据；接入真实业务时只需修改：
+生成后的项目立即可运行（`corepack yarn dev`），内置账户控制台、`/account/gallery` 交互组件画廊、`/workbench` 固定视口工作台样例与演示 CRUD；接入真实业务时只需修改：
 
 1. **`lib/config.ts`**：品牌名称、描述、默认语言与功能开关。
-2. **`lib/session.ts`**：实现 `AuthAdapter`（接入你的 Cookie Session、OIDC BFF、FastAPI / NextAuth 后端），页面守卫与 `<ViewTransition>` 入场动效自动复用。
-3. **`lib/items-store.ts`**：将示例 CRUD 查询与设置接口替换为真实业务 API，并按需扩展 `app/admin/` 与 `app/account/` 页面。
+2. **`components/brand-wordmark.tsx`**：在 `BrandMark` 槽位中换上你产品独一无二的专属单色 Wordmark（定制 SVG 字标、图形与文字组合等）。
+3. **`lib/session.ts`**：实现 `AuthAdapter`（接入你的 Cookie Session、OIDC BFF 等后端）。
+4. **`lib/items-store.ts`**：将示例 CRUD 查询与设置接口替换为真实业务 API。
 
 ---
 
 ## 在现有 Next.js 项目中按需安装（shadcn GitHub Registry）
 
-本仓库是公开的 shadcn Source Registry，无需额外配置即可按组件或预设套件直接安装：
+本仓库是公开的 shadcn Source Registry，无需额外配置即可按套件或单组件安装：
 
 ```bash
-# 安装完整控制台套件（主题 Token + 鸿蒙中文字体 + 23 个 UI 原语 + ConsoleShell / DataTable / FormLayout / SignInShell）
-npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-console
-
-# 仅安装基础主题 + 核心胶囊 UI 原语
+# 基础主题 + 鸿蒙纯 CJK 字体 + 核心胶囊 / G2 UI 原语
 npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-base
 
-# 安装 AI 设计护栏（AGENTS.md + .agents/skills/anywhere-ui/SKILL.md + design-discipline.test.ts）
+# 完整控制台套件（ConsoleShell / AccountSwitcher / DataTable / FormLayout / DetailList / SignInShell）
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-console
+
+# 悬浮与固态玻璃套件（GlassPillGroup / FLOATING_SURFACE / ProgressiveBlur / StatusCapsule）
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-glass
+
+# 工作台与布局套件（Drawer / Dock / ResizeHandle / SplitDialog / ResizableSplitPane / SidebarFlipTrack / SidebarReopen / Carousel / WebContextMenuHost / DropInsertionLine / Card / Collapsible / Empty / HoverCard / Item / Progress / VirtualList）
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-workbench
+
+# 首次引导整屏叙事翻页套件（SlideFrame / RevealText / onboarding.css）
+npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-onboarding
+
+# AI 6 层设计护栏（AGENTS.md + SKILL.md + 6 份深度参考模块 + design-discipline.test.ts）
 npx shadcn@latest add anywhere-labs/anywhere-ui/anywhere-ai-kit
 
 # 按需安装单个组件
-npx shadcn@latest add anywhere-labs/anywhere-ui/button
-npx shadcn@latest add anywhere-labs/anywhere-ui/switch
-npx shadcn@latest add anywhere-labs/anywhere-ui/detail-list
-npx shadcn@latest add anywhere-labs/anywhere-ui/data-table
-npx shadcn@latest add anywhere-labs/anywhere-ui/console-shell
-npx shadcn@latest add anywhere-labs/anywhere-ui/document-title
-npx shadcn@latest add anywhere-labs/anywhere-ui/code-input
-npx shadcn@latest add anywhere-labs/anywhere-ui/provider-icon
-npx shadcn@latest add anywhere-labs/anywhere-ui/inline-account-switcher
+npx shadcn@latest add anywhere-labs/anywhere-ui/glass-pill
+npx shadcn@latest add anywhere-labs/anywhere-ui/progressive-blur
+npx shadcn@latest add anywhere-labs/anywhere-ui/status-capsule
+npx shadcn@latest add anywhere-labs/anywhere-ui/dock
+npx shadcn@latest add anywhere-labs/anywhere-ui/split-dialog
+npx shadcn@latest add anywhere-labs/anywhere-ui/sidebar-flip-track
+npx shadcn@latest add anywhere-labs/anywhere-ui/carousel
 ```
 
 查看全部可用组件：
@@ -77,36 +85,28 @@ npx shadcn@latest list anywhere-labs/anywhere-ui
 
 ---
 
-## 核心视觉与交互规范
+## 6 层设计体系亮点
 
-完整设计系统手册见 [`docs/design-system.md`](./docs/design-system.md)（英文版 [`docs/design-system.en.md`](./docs/design-system.en.md)），AI Agent 规范见 [`skills/anywhere-ui/SKILL.md`](./skills/anywhere-ui/SKILL.md)：
+完整设计手册见 [`docs/design-system.md`](./docs/design-system.md)（英文版 [`docs/design-system.en.md`](./docs/design-system.en.md)），AI Agent 总纲见 [`skills/anywhere-ui/SKILL.md`](./skills/anywhere-ui/SKILL.md) 与 `skills/anywhere-ui/references/01..06-*.md`：
 
-- **极简黑白语义色板**：深色模式（默认）纯黑 `#000000` 画布 + `#141414` 无边框卡片；浅色模式 `#ffffff` 画布 + `#f3f3f3` 卡片 + `oklch(0.92 0 0)` 高对比度侧边栏选中态。TSX 中零硬编码十六进制色值。
-- **中英文混排字体**：中文采用自托管可变字重 **HarmonyOS Sans SC**（`@luzixu/harmonyos-sans` 纯 CJK 子集，按字频按需加载 WOFF2）；英文与数字保留原生 **SF Pro / Segoe UI**，纯英文页面零额外字体下载。
-- **两级圆角几何（`corner-shape`）**：
-  - 卡片、弹窗、浮层、多行输入框与骨架屏采用 `superellipse(1.35)` 平滑连续圆角（`--radius: 0.75rem`，卡片圆角 `rounded-card` ≈ `31.2px`）。
-  - 胶囊按钮、单行输入框、徽章、开关、侧边栏导航项与头像严格保持正圆端帽 `corner-shape: round`。
-- **克制控件、无边框与面向人的信息展示**：
-  - 胶囊按钮主次分明：强调态实心 `default` + 非强调态线框 `outline`，光学内边距 `px-4` / `px-5`。
-  - 开关采用 `base-luma` 胶囊内嵌胶囊样式（`44×20` 轨道 + `24×16` 胶囊滑块）。
-  - 卡片、主题选择项、头像、独立图标与纯图标按钮（`variant="ghost"`）均不加多余圆底或重边框。
-  - 侧边栏顶部 Wordmark 悬停无选中背景（仅点击触发交互）；「首页」独立置顶分组；底部为 `AccountSwitcher` 多账号切换器（切换账号 / 添加新账号 / 退出账号）；语言切换收敛至「外观」页，不在侧边栏底部重复展示；移动端顶栏的展开侧边栏按钮独立于 Wordmark。
-  - 普通用户套餐与权益页使用 `DetailCard` / `DetailList` 展示清晰准确的可配置多语言说明，绝不暴露内部技术字段名或原始 slug；静态测试同时守卫 TanStack Query 共享 `queryKey` 返回结构一致性。
-- **原生 `<ViewTransition>` 动效**：`console-enter`（控制台进入）、`page-rise`（同层切换）、`nav-forward` / `nav-back`（层级切换）与登录页平滑上浮。
+- **第 1 层 · 设计原则**：间距 → 色阶 → 排版自然立层级，边框为最后手段；95% 纯黑白中性色承重 + 色彩配额制（8 色图表 + 16 色实体点）；鼓励每个新产品打造独一无二的专属 `BrandMark`；先定高频作业态 vs 低频决策态。
+- **第 2 层 · 布局、完整侧边栏与 5 类翻页**：Workbench / Console / Focused Flow 三种原型绝不混用；侧边栏默认 `offcanvas` 折叠归零（`SidebarReopen` 固态玻璃胶囊、右缘拖拽调宽、`Drawer` + `data-base-ui-swipe-ignore="y"`、`.sidebar-scroll-fade`、桌面原生半透明 Token）；右侧 `Dock` 推挤/覆盖共享 React 树不卸载状态；`SplitDialog` 桌面分组轨 + 手机全屏列表→详情。
+- **第 3 层 · 内容与排版**：严格 6 级字号（`12/14/15/16/18/24px`，iOS 16px 防缩放，禁任意字号）+ 3 档字重；纯 CJK 自托管 **HarmonyOS Sans SC** + 原生 SF Pro / Segoe UI；`tabular-nums` 对齐人读数字、`DetailCard`/`DetailList` 隐藏内部字段键名。
+- **第 4 层 · 组件与 4 级悬浮固态玻璃**：平面卡片与常规弹窗/菜单保持实色；悬浮控制层分为 Tier 1 固态玻璃胶囊（`GlassPillGroup`）、Tier 2 悬浮台面（`FLOATING_SURFACE`）、Tier 3 托盘与高权重决策浮卡、Tier 4 三层渐进柔边（`ProgressiveBlur`，顶部 `0→16px` 滚动显影、底部零 blur）；两级 `corner-shape`（`superellipse(1.35)` + 正圆胶囊）与同心圆数学。
+- **第 5 层 · 动效与 5 类翻页校准**：2×2 频率 × 空间矩阵；`DOCK_EASE = cubic-bezier(0.32, 0.72, 0, 1)` 临界缓出零过冲；工作台 0ms 瞬切、控制台定向 `<ViewTransition>`、`SidebarFlipTrack` 240ms + `retained` 退场保活、`Carousel` 一键展开、首次引导 `SlideFrame` + `RevealText`。
+- **第 6 层 · 细节打磨与自动化护栏**：IME 安全回车（`isImeComposing`）、Chrome 144 `overscroll-behavior` 与 Chromium 根弹性防护、Backdrop Root 防隔离、`extendTailwindMerge`、全量静态单测守卫且强制扫描非空。
 
-## 仓库目录与开发检查
+## 仓库目录与本地验证
 
 | 目录 | 说明 |
 | --- | --- |
-| `docs/design-system.md` | 完整设计系统规范（含英文版 `docs/design-system.en.md`） |
-| `docs/email-design.md` | 事务邮件暗色优先双语规范（含英文版 `docs/email-design.en.md`） |
-| `templates/console-next/` | 权威单一数据源：完整可运行的 Next.js 16 控制台模板 |
+| `docs/design-system.md` | 完整 6 层双语设计规范（英文版 `docs/design-system.en.md`） |
+| `docs/email-design.md` | 事务邮件暗色优先双语规范（英文版 `docs/email-design.en.md`） |
+| `templates/console-next/` | 权威单一数据源：Next.js 16 模板（含 `/account/gallery` 画廊与 `/workbench` 工作台样例） |
 | `registry.json` & `registry/` | shadcn Source Registry 清单与同步文件 |
 | `packages/create-anywhere-app/` | 零依赖 Node ESM 脚手架 CLI 与测试 |
-| `skills/anywhere-ui/SKILL.md` | 可复用的 AI Agent 设计系统 Skill |
+| `skills/anywhere-ui/` | 精炼总纲 `SKILL.md` + `references/01..06-*.md` 6 层深度模块 |
 | `scripts/sync-registry.mjs` | 将模板与 Skill 同步至 Registry（支持 `--check` 漂移检查） |
-
-本地验证命令：
 
 ```bash
 node scripts/sync-registry.mjs --check

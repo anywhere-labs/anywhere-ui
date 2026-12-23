@@ -5,9 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Reading text scale (conversations, rich documents, composers). */
+  --text-reading: var(--reading-size);
+  --text-reading--line-height: 1.7;
   --font-heading: var(--font-display);
   --font-sans: var(--font-sans);
-  --font-script: var(--font-script);
   --color-surface-raised: var(--surface-raised);
   --color-series-1: var(--series-1);
   --color-series-2: var(--series-2);
@@ -17,6 +19,14 @@
   --color-series-6: var(--series-6);
   --color-series-7: var(--series-7);
   --color-series-8: var(--series-8);
+  --color-series-9: var(--series-9);
+  --color-series-10: var(--series-10);
+  --color-series-11: var(--series-11);
+  --color-series-12: var(--series-12);
+  --color-series-13: var(--series-13);
+  --color-series-14: var(--series-14);
+  --color-series-15: var(--series-15);
+  --color-series-16: var(--series-16);
   --color-series-other: var(--series-other);
   --color-surface-hover: var(--surface-hover);
   --color-border-strong: var(--border-strong);
@@ -65,7 +75,7 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --radius-card: min(var(--radius-4xl), var(--radius-card-max));
-  /* Public page type scale (AA-landingpage): hero titles and section titles. */
+  /* Public page type scale: hero titles and section titles. */
   --text-display: clamp(2.75rem, 6.25vw, 6rem);
   --text-display--line-height: 1.08;
   --text-display--letter-spacing: -0.05em;
@@ -75,7 +85,11 @@
 }
 
 :root {
-  /* Agents Anywhere type stack: CJK-only HarmonyOS Sans SC first (its
+  color-scheme: light;
+  /* 15px on desktop & Android; iOS WebKit bumps to 16px below so reading body and
+     inputs match without triggering Safari focus zoom. */
+  --reading-size: 0.9375rem;
+  /* Mixed Latin + CJK type stack: CJK-only HarmonyOS Sans SC first (its
      unicode-range omits ASCII/Latin, so English falls straight through to
      SF Pro on Apple / Segoe UI on Windows while Chinese uses HarmonyOS Sans
      even on macOS instead of being intercepted by -apple-system's PingFang). */
@@ -85,19 +99,13 @@
   --font-display:
     "HarmonyOS Sans SC", "SF Pro Display", -apple-system, BlinkMacSystemFont,
     "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  /* The brand wordmark's handwriting for custom brand names (self-hosted
-     via @fontsource/caveat); "Agents Anywhere" is a pre-shaped SVG path. */
-  --font-script: "Caveat", "Segoe Script", cursive;
-  /* The public frame, shared by the header and the page content so their
-       edges line up (AA --dsh-page-width/--dsh-page-gutter). The gutter
-       grows with a quarter of the viewport, so the measured header never
-       loses width as the window widens. */
+  /* Shared public frame so header and page content edges always align. */
   --header-width: 1140px;
   --header-gutter: clamp(24px, calc(25vw - 120px), 72px);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  /* Page cards are borderless filled surfaces here too. What sits on a card
-       steps down from it as dark steps up: muted, then secondary, then hover. */
+  /* Page cards are borderless filled surfaces. Surfaces sitting inside a card
+     step down cleanly: muted, then secondary, then hover. */
   --card: #f3f3f3;
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -107,17 +115,17 @@
   --secondary: #e4e4e4;
   --secondary-foreground: oklch(0.205 0 0);
   --muted: #ececec;
-  /* Keeps 4.5:1 on every surface up to --secondary. */
+  /* Keeps >= 4.5:1 on every surface up to --secondary. */
   --muted-foreground: #666666;
   --accent: #e4e4e4;
   --accent-foreground: oklch(0.205 0 0);
-  /* Status colors are text too: each keeps 4.5:1 on --card. */
+  /* Status colors are text too: each keeps >= 4.5:1 on --card. */
   --destructive: oklch(0.55 0.245 27.325);
   --success: oklch(0.51 0.15 150);
   --warning: oklch(0.54 0.15 70);
   --banner: #6b6b6b;
   --banner-foreground: #ffffff;
-  /* Translucent like dark's, so they hold up on the page and on cards. */
+  /* Translucent hairlines that hold up equally on canvas and cards. */
   --border: rgb(0 0 0 / 10%);
   --input: rgb(0 0 0 / 12%);
   --ring: oklch(0.708 0 0);
@@ -127,7 +135,7 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   /* Generous card/panel scale: 12px base -> nested panels ~17px (xl),
-       tiles ~22px (2xl), popovers ~26px (3xl), cards/dialogs ~31px (card). */
+     tiles ~22px (2xl), popovers ~26px (3xl), cards/dialogs ~31px (card). */
   --radius: 0.75rem;
   --radius-card-max: 32px;
   --sidebar: oklch(0.985 0 0);
@@ -138,8 +146,7 @@
   --sidebar-accent-foreground: oklch(0.145 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  /* Chart categorical slots: the dataviz skill's validated palette, in its
-       fixed order (validate_palette.js on #f3f3f3 / #141414). Never cycle. */
+  /* 8-series chart categorical palette (validated on #f3f3f3 / #141414). Never cycle in charts. */
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
@@ -149,6 +156,15 @@
   --series-7: #6250d6;
   --series-8: #e34948;
   --series-other: #a3a3a3;
+  /* Extended entity indicator colors (slots 9-16 for 16-color entity dot palettes). */
+  --series-9: #0d9488;
+  --series-10: #0891b2;
+  --series-11: #0284c7;
+  --series-12: #4f46e5;
+  --series-13: #9333ea;
+  --series-14: #c026d3;
+  --series-15: #65a30d;
+  --series-16: #ca8a04;
   --surface-raised: #ececec;
   --surface-hover: #e4e4e4;
   --border-strong: #d0d0d0;
@@ -164,14 +180,12 @@
     #44444e 82%,
     #7a7a86 100%
   );
-  /* The hero's one color accent (HeadlineLines): pale, low saturation. */
   --gradient-connect: linear-gradient(
     100deg,
     #6e7c9b 0%,
     #827a9c 55%,
     #9a8090 100%
   );
-  /* Champagne gold for prices, darkened to read on white. */
   --gold: linear-gradient(
     110deg,
     #8f8571 0%,
@@ -183,22 +197,19 @@
 }
 
 /*
- * Dark is the brand theme. Values follow the AA-landingpage tokens.css palette
- * (see ANYWHERE_API_NOTES.md Part 4 §3.1): pure black canvas, #101010 surfaces,
- * hairline white borders, and white pill buttons with black text.
+ * Dark is the default brand theme: pure black canvas, borderless tonal ladder,
+ * translucent hairlines, and high-contrast inverted pill actions.
  */
 .dark {
+  color-scheme: dark;
   --background: #000000;
   --foreground: #ffffff;
-  /* Page cards are borderless filled surfaces, so they sit one visible
-       step above the pure black canvas. */
   --card: #141414;
   --card-foreground: #ffffff;
   --popover: #191919;
   --popover-foreground: #ffffff;
   --primary: #ffffff;
   --primary-foreground: #000000;
-  /* Secondary buttons often sit on cards, one step above --card. */
   --secondary: #262626;
   --secondary-foreground: #ffffff;
   --muted: #191919;
@@ -235,13 +246,19 @@
   --series-7: #9085e9;
   --series-8: #e66767;
   --series-other: #5c5c5c;
+  --series-9: #2dd4bf;
+  --series-10: #22d3ee;
+  --series-11: #38bdf8;
+  --series-12: #818cf8;
+  --series-13: #c084fc;
+  --series-14: #e879f9;
+  --series-15: #a3e635;
+  --series-16: #facc15;
   --surface-raised: #191919;
   --surface-hover: #252525;
   --border-strong: #303030;
-  /* The header while its menu is open (AA .site-header[data-menu-open]). */
   --header-menu: #090909;
   --foreground-secondary: #b5b5b5;
-  /* The metallic second line of hero titles (AA-landingpage .secondary-line). */
   --silver: linear-gradient(
     110deg,
     #686872 0%,
@@ -258,7 +275,6 @@
     #c9c2dc 55%,
     #d6c5d0 100%
   );
-  /* AA-landingpage's enterprise gold (enterprise-page.module.css .gold). */
   --gold: linear-gradient(
     110deg,
     #d8d3c9 0%,
@@ -269,6 +285,14 @@
   );
 }
 
+/* iOS WebKit zooms focused inputs smaller than 16px; bump reading scale uniformly
+   so body prose and composers stay optically matched. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --reading-size: 1rem;
+  }
+}
+
 /* The public pages' content column. */
 @media (min-width: 1560px) {
   :root {
@@ -277,19 +301,110 @@
   }
 }
 
+@layer components {
+  /* Three-scale progressive soft-edge theming (light vs dark halo weight & S-curve scrim). */
+  [data-slot="progressive-blur"] [data-soft-edge-layer="halo"] {
+    --soft-edge-halo-mask: var(--soft-edge-halo-mask-light);
+  }
+
+  .dark [data-slot="progressive-blur"] [data-soft-edge-layer="halo"] {
+    --soft-edge-halo-mask: var(--soft-edge-halo-mask-dark);
+  }
+
+  [data-slot="progressive-blur"] [data-soft-edge-layer="scrim"] {
+    --soft-edge-scrim: var(--soft-edge-scrim-light);
+  }
+
+  .dark [data-slot="progressive-blur"] [data-soft-edge-layer="scrim"] {
+    --soft-edge-scrim: var(--soft-edge-scrim-dark);
+  }
+
+  /* Pure gradient fallback when backdrop-filter is unsupported by the rendering engine. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-slot="progressive-blur"] [data-soft-edge-layer="fine"],
+    [data-slot="progressive-blur"] [data-soft-edge-layer="core"],
+    [data-slot="progressive-blur"] [data-soft-edge-layer="halo"] {
+      display: none;
+    }
+
+    [data-slot="progressive-blur"][data-direction="top"] [data-soft-edge-layer="scrim"] {
+      --soft-edge-scrim: var(--soft-edge-scrim-fallback-light, var(--soft-edge-scrim-light));
+    }
+
+    .dark [data-slot="progressive-blur"][data-direction="top"] [data-soft-edge-layer="scrim"] {
+      --soft-edge-scrim: var(--soft-edge-scrim-fallback-dark, var(--soft-edge-scrim-dark));
+    }
+  }
+
+  /* Keep the first line crisp at scrollTop = 0 and smoothly activate the soft edge over 0..16px of scroll.
+     Opacity animates on each sibling layer directly (never on their parent) so intermediate opacity < 1
+     never establishes a Backdrop Root that suppresses backdrop-filter during the fade-in. */
+  @keyframes soft-edge-reveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0px 16px) and (timeline-scope: --soft-edge-scroll)) {
+    [data-soft-edge-scroll-scope] {
+      timeline-scope: --soft-edge-scroll;
+    }
+
+    [data-soft-edge-scroller][data-soft-edge-scroller-active="true"] {
+      scroll-timeline: --soft-edge-scroll block;
+    }
+
+    [data-soft-edge-scroll-scope]
+      [data-slot="progressive-blur"][data-direction="top"][data-scroll-reveal="true"]
+      [data-soft-edge-layer] {
+      opacity: 0;
+      animation: soft-edge-reveal linear both;
+      animation-timeline: --soft-edge-scroll;
+      animation-range: 0px 16px;
+    }
+
+    /* Respect reduced-motion preferences by switching cleanly between crisp (scrollTop = 0)
+       and active (>= 1px) without continuous opacity ramping. */
+    @media (prefers-reduced-motion: reduce) {
+      [data-soft-edge-scroll-scope]
+        [data-slot="progressive-blur"][data-direction="top"][data-scroll-reveal="true"]
+        [data-soft-edge-layer] {
+        animation-timing-function: steps(1, end);
+        animation-range: 0px 1px;
+      }
+    }
+
+    /* Reset stale finished timeline state whenever this blur root's owned scroller shrinks to
+       non-scrollable, switches to a short list, or is removed. */
+    [data-soft-edge-scroll-scope]
+      [data-slot="progressive-blur"][data-direction="top"][data-scroll-reveal="true"][data-soft-edge-scrollable="false"]
+      [data-soft-edge-layer] {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  [data-soft-edge-scroll-scope]
+    [data-slot="progressive-blur"][data-direction="top"][data-scroll-reveal="true"][data-scroll-reveal-js="true"]
+    [data-soft-edge-layer] {
+    animation: none;
+    opacity: var(--soft-edge-reveal, 1);
+  }
+}
+
 @utility header-frame {
   width: min(var(--header-width), calc(100% - var(--header-gutter) * 2));
   margin-inline: auto;
 }
 
-/* Page content in the header's frame. */
 @utility page-wrap {
   width: min(var(--header-width), calc(100% - var(--header-gutter) * 2));
   margin-inline: auto;
 }
 
-/* Headline text in the --gradient-connect accent; gradient-text is the base
-   for any line painted by its background (with text-silver too). */
 @utility gradient-text-connect {
   background-image: var(--gradient-connect);
 }
@@ -297,12 +412,10 @@
   color: var(--foreground);
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  /* Chinese punctuation hangs outside the line box; keep it painted. */
   padding-inline-end: 0.5em;
   margin-inline-end: -0.5em;
 }
 
-/* Text in the --silver gradient, slowly sweeping across it. */
 @utility text-silver {
   color: var(--muted-foreground);
   background-image: var(--silver);
@@ -318,7 +431,6 @@
   }
 }
 
-/* Text in the --gold gradient, flowing slowly as on AA's enterprise page. */
 @utility text-gold {
   color: var(--muted-foreground);
   background-image: var(--gold);
@@ -333,10 +445,7 @@
   }
 }
 
-/*
- * A row that scrolls sideways fades out at each edge it can still scroll
- * past: set data-fade-start / data-fade-end while there is more that way.
- */
+/* Horizontal fade utility driven by data-fade-start / data-fade-end attributes. */
 @property --fade-start {
   syntax: "<length>";
   inherits: false;
@@ -376,11 +485,6 @@
   }
 }
 
-/*
- * A row that scrolls by itself. Its content is the list twice over, so
- * moving it by half its width loops without a seam; with reduced motion it
- * stands still and the viewport scrolls by hand instead.
- */
 @utility marquee-track {
   animation: marquee var(--marquee-duration, 60s) linear infinite;
 
@@ -418,16 +522,13 @@
 }
 
 /*
- * Shape hierarchy (CSS Borders Level 4 `corner-shape`):
- * 1. Circles and capsules/pills (`rounded-full`, buttons, single-line inputs,
- *    badges, switches, pill tabs, sidebar & menu pills) stay strictly circular
- *    (`corner-shape: round`) — any symmetric `superellipse(K > 1)` flattens
- *    the vertical equator when radius equals half-height, turning a pill into
- *    a rounded rectangle.
- * 2. Multi-line rounded rectangles (cards, dialogs, popovers, multi-item
- *    menus, textareas, nested panels, tiles) use `superellipse(1.35)` (n ≈
- *    2.55): G2-continuous yet closer to a circular arc than a boxy full
- *    `squircle` (`superellipse(2)`, n = 4), preserving `--radius` verbatim.
+ * Two-tier shape hierarchy (CSS Borders Level 4 `corner-shape`):
+ * 1. Multi-line rounded rectangles (cards, dialogs, popovers, multi-item menus,
+ *    textareas, nested panels, tiles) use `superellipse(1.35)` (n ≈ 2.55):
+ *    G2-continuous smoothing without boxy full `squircle` (`superellipse(2)`).
+ * 2. Circles and single-line capsules/pills (`rounded-full`, buttons, inputs,
+ *    badges, switches, pill tabs, single-line sidebar items, avatars, radios)
+ *    stay strictly circular (`corner-shape: round`).
  */
 @supports (corner-shape: superellipse(1.35)) {
   :where([class*="rounded-"]) {
@@ -436,13 +537,15 @@
 
   :where(
     [class*="rounded-full"],
-    [data-slot="button"],
+    [data-slot="button"]:not([data-multiline]),
     [data-slot="input"],
-    [data-slot="input-group"]:not(:has(textarea)),
+    [data-slot="input-group"]:not(
+      :has(textarea, [contenteditable="true"], [data-align="block-start"], [data-align="block-end"])
+    ),
     [data-slot="badge"],
     [data-slot="switch"],
     [data-slot="switch-thumb"],
-    [data-slot="sidebar-menu-button"],
+    [data-slot="sidebar-menu-button"]:not([data-size="lg"]):not([data-multiline]),
     [data-slot="tabs-list"]:not([data-variant="line"]),
     [data-slot="tabs-trigger"],
     [data-slot="user-avatar"],
@@ -455,19 +558,528 @@
 }
 
 /*
- * Directional page transitions for the console content area (React
- * <ViewTransition> with `nav-forward` / `nav-back` types, see
- * components/console/page-transition.tsx). Going deeper slides the old page
- * out to the left and the new page in from the right; going back reverses it.
+ * Reading prose scale (conversations, rich Markdown previews).
+ * Headings stay within one step of reading body text instead of jumping to page-title scale.
+ */
+.prose-reading {
+  font-size: var(--text-reading);
+  line-height: var(--text-reading--line-height);
+}
+.prose-reading h1 {
+  font-size: 1.25em;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-reading h2 {
+  font-size: 1.125em;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-reading :is(h3, h4, h5, h6) {
+  font-size: 1em;
+  line-height: 1.7;
+  font-weight: 600;
+  margin-top: 1.25em;
+  margin-bottom: 0.25em;
+}
+.prose-reading > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * Workbench root viewport isolation:
+ * Use `overflow: hidden` + `overscroll-behavior: contain` (NEVER `overscroll-behavior: none`
+ * on the vertical axis!) paired with `overscroll-behavior-x: none`.
+ * Chromium forwards root `overscroll-behavior-y: none` to ElasticOverscrollController for all
+ * subscrollers, killing macOS vertical scrollBounce inside inner panes. Keeping `contain`
+ * preserves inner vertical elasticity while blocking horizontal trackpad swipe-back gestures.
+ */
+html:has([data-workbench-shell]),
+html:has([data-workbench-shell]) body {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  overscroll-behavior-x: none;
+}
+
+/*
+ * Desktop native translucent sidebar (macOS `under-window` Vibrancy / Windows 11 Mica & Acrylic).
+ * Activates only inside a workbench shell (`:has([data-workbench-shell])`), paints a single 1px
+ * inset seam inside `[data-slot="sidebar-inner"]` instead of an outer border (eliminating unpainted
+ * seam gaps and doubled dividers), and forces an opaque surface in mobile drawer mode.
+ */
+html[data-desktop-sidebar-translucent="true"]:has([data-workbench-shell]),
+html[data-desktop-sidebar-translucent="true"]:has([data-workbench-shell]) body {
+  background-color: transparent;
+}
+
+html[data-desktop-sidebar-translucent="true"] {
+  --sidebar: rgb(250 250 250 / 32%);
+  --sidebar-accent: rgb(0 0 0 / 7%);
+  --sidebar-seam: rgb(0 0 0 / 8%);
+}
+html[data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="10"] {
+  --sidebar: rgb(250 250 250 / 55%);
+}
+html[data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="20"] {
+  --sidebar: rgb(250 250 250 / 32%);
+}
+html[data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="30"] {
+  --sidebar: rgb(250 250 250 / 12%);
+}
+
+html.dark[data-desktop-sidebar-translucent="true"] {
+  --sidebar: rgb(0 0 0 / 32%);
+  --sidebar-accent: rgb(255 255 255 / 10%);
+  --sidebar-seam: rgb(255 255 255 / 9%);
+}
+html.dark[data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="10"] {
+  --sidebar: rgb(0 0 0 / 55%);
+}
+html.dark[data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="20"] {
+  --sidebar: rgb(0 0 0 / 32%);
+}
+html.dark[data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="30"] {
+  --sidebar: rgb(0 0 0 / 12%);
+}
+
+/* Windows 11 Mica carries a built-in DWM surface mask; lighter overlays keep tiers distinct. */
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"] {
+  --sidebar: rgb(250 250 250 / 18%);
+}
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="10"] {
+  --sidebar: rgb(250 250 250 / 40%);
+}
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="20"] {
+  --sidebar: rgb(250 250 250 / 18%);
+}
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="30"] {
+  --sidebar: transparent;
+}
+
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"] {
+  --sidebar: rgb(0 0 0 / 18%);
+}
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="10"] {
+  --sidebar: rgb(0 0 0 / 40%);
+}
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="20"] {
+  --sidebar: rgb(0 0 0 / 18%);
+}
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-translucency="30"] {
+  --sidebar: transparent;
+}
+
+/* Windows 11 Acrylic blurs live behind-window content; match macOS 55% / 32% / 12% frost tints. */
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"] {
+  --sidebar: rgb(250 250 250 / 32%);
+}
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"][data-desktop-sidebar-translucency="10"] {
+  --sidebar: rgb(250 250 250 / 55%);
+}
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"][data-desktop-sidebar-translucency="20"] {
+  --sidebar: rgb(250 250 250 / 32%);
+}
+html[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"][data-desktop-sidebar-translucency="30"] {
+  --sidebar: rgb(250 250 250 / 12%);
+}
+
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"] {
+  --sidebar: rgb(0 0 0 / 32%);
+}
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"][data-desktop-sidebar-translucency="10"] {
+  --sidebar: rgb(0 0 0 / 55%);
+}
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"][data-desktop-sidebar-translucency="20"] {
+  --sidebar: rgb(0 0 0 / 32%);
+}
+html.dark[data-desktop-platform="win32"][data-desktop-sidebar-translucent="true"][data-desktop-sidebar-material="acrylic"][data-desktop-sidebar-translucency="30"] {
+  --sidebar: rgb(0 0 0 / 12%);
+}
+
+html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar-container"][data-side="left"] {
+  border-right-width: 0;
+}
+html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar-container"][data-side="right"] {
+  border-left-width: 0;
+}
+html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar-inner"] {
+  transition: background-color 180ms ease-out;
+}
+html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar"][data-state="expanded"] [data-slot="sidebar-container"][data-side="left"] > [data-slot="sidebar-inner"] {
+  box-shadow: inset -1px 0 0 var(--sidebar-seam);
+}
+html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar"][data-state="expanded"] [data-slot="sidebar-container"][data-side="right"] > [data-slot="sidebar-inner"] {
+  box-shadow: inset 1px 0 0 var(--sidebar-seam);
+}
+html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar"][data-mobile="true"] {
+  background-color: var(--background);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-desktop-sidebar-translucent="true"] [data-slot="sidebar-inner"] {
+    transition: none;
+  }
+}
+
+/* Desktop frameless window drag regions & platform safe-area clearances */
+.window-drag {
+  -webkit-app-region: drag;
+  app-region: drag;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.window-no-drag,
+.window-drag button,
+.window-drag a,
+.window-drag input,
+.window-drag textarea,
+.window-drag select,
+.window-drag [role="button"],
+.window-drag [data-slot="dialog-content"],
+.window-drag [data-slot="popover-content"],
+.window-drag [data-slot="dropdown-menu-content"] {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.window-drag input,
+.window-drag textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+html[data-desktop-platform="darwin"] .desktop-mac-sidebar-header {
+  padding-top: 2.25rem;
+  height: auto;
+  min-height: 0;
+  padding-bottom: 0.375rem;
+}
+html[data-desktop-platform="darwin"] .desktop-mac-floating-reopen {
+  left: 5.75rem;
+  top: 0.5625rem;
+}
+html[data-desktop-platform="darwin"] .desktop-mac-collapsed-clearance {
+  padding-left: 5.75rem;
+}
+html[data-desktop-platform="win32"] .desktop-win-header-end {
+  padding-right: 10rem;
+}
+html[data-desktop-platform="win32"] [data-slot="drawer-content"] .desktop-win-header-end {
+  padding-right: 0.75rem;
+}
+html[data-desktop-platform="win32"] [data-slot="dialog-content"]:not([data-phone-fullscreen="true"]):not([data-top-anchored="true"]) {
+  top: calc(50% + 1.75rem);
+  max-height: calc(100dvh - 5rem);
+}
+html[data-desktop-platform="win32"] [data-slot="dialog-content"][data-split-dialog="true"]:not([data-phone-fullscreen="true"]) {
+  height: min(620px, calc(100dvh - 6rem));
+}
+/* Suppress top-bar button tooltips on Windows Desktop so they never collide with native window controls. */
+html[data-desktop-platform="win32"] [data-slot="tooltip-content"][data-win-topbar-hidden="true"] {
+  display: none;
+}
+
+/* Subtle thin scrollbars & scroll-driven overflow edge fades */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 32%, transparent) transparent;
+}
+
+.no-scrollbar,
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@property --sidebar-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sidebar-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-fade-x {
+    0% {
+      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+    }
+    5%,
+    95% {
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+    }
+    100% {
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+    }
+  }
+
+  @keyframes sidebar-reveal-fade-top {
+    from {
+      --sidebar-fade-top: 0px;
+    }
+    to {
+      --sidebar-fade-top: 20px;
+    }
+  }
+
+  @keyframes sidebar-hide-fade-bottom {
+    from {
+      --sidebar-fade-bottom: 20px;
+    }
+    to {
+      --sidebar-fade-bottom: 0px;
+    }
+  }
+
+  [data-slot="tabs-list"][data-scrollable="true"] {
+    animation: scroll-fade-x 1ms linear both;
+    animation-timeline: scroll(self inline);
+  }
+
+  .sidebar-scroll-fade {
+    scroll-padding-block: 20px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0px,
+      black var(--sidebar-fade-top),
+      black calc(100% - var(--sidebar-fade-bottom)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0px,
+      black var(--sidebar-fade-top),
+      black calc(100% - var(--sidebar-fade-bottom)),
+      transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation:
+      sidebar-reveal-fade-top 1ms linear both,
+      sidebar-hide-fade-bottom 1ms linear both;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range: 0px 24px, calc(100% - 24px) 100%;
+  }
+}
+
+/* Compact scrollable list inside translucent popovers / pickers */
+.picker-scroll {
+  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scroll-padding-block: 16px;
+}
+
+.dark .picker-scroll {
+  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+@supports (animation-timeline: scroll()) {
+  .picker-scroll {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0px,
+      black var(--sidebar-fade-top),
+      black calc(100% - var(--sidebar-fade-bottom)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0px,
+      black var(--sidebar-fade-top),
+      black calc(100% - var(--sidebar-fade-bottom)),
+      transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation:
+      sidebar-reveal-fade-top 1ms linear both,
+      sidebar-hide-fade-bottom 1ms linear both;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range: 0px 20px, calc(100% - 20px) 100%;
+  }
+}
+
+/* Picker drill-down directional crossfade + bottom-anchor lock while height morphs */
+[data-morph-anchor="top"] {
+  position: fixed !important;
+  top: auto !important;
+  right: auto !important;
+  left: var(--morph-left) !important;
+  bottom: var(--morph-bottom) !important;
+  transform: none !important;
+}
+@keyframes picker-slide-forward {
+  from {
+    opacity: 0;
+    translate: 10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes picker-slide-back {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.picker-view-forward {
+  animation: picker-slide-forward 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.picker-view-back {
+  animation: picker-slide-back 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .picker-view-forward,
+  .picker-view-back {
+    animation: none;
+  }
+}
+
+/* Compositor-only @starting-style entry motions (respecting prefers-reduced-motion) */
+.floating-entry {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 180ms ease-out,
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@starting-style {
+  .floating-entry {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-entry {
+    translate: none;
+    transition: opacity 100ms ease-out;
+  }
+  @starting-style {
+    .floating-entry {
+      translate: none;
+    }
+  }
+}
+
+.status-capsule-entry {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 180ms ease-out,
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@starting-style {
+  .status-capsule-entry {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-capsule-entry {
+    translate: none;
+    scale: none;
+    transition: opacity 100ms ease-out;
+  }
+  @starting-style {
+    .status-capsule-entry {
+      translate: none;
+      scale: none;
+    }
+  }
+}
+
+.popover-card-entry {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transform-origin: bottom center;
+  transition:
+    opacity 180ms ease-out,
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@starting-style {
+  .popover-card-entry {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popover-card-entry {
+    translate: none;
+    scale: none;
+    transition: opacity 100ms ease-out;
+  }
+  @starting-style {
+    .popover-card-entry {
+      translate: none;
+      scale: none;
+    }
+  }
+}
+
+/* Native <details> progressive disclosure slide animation (::details-content + interpolate-size) */
+.disclosure-details > summary {
+  list-style: none;
+}
+.disclosure-details > summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.disclosure-details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Suppress sticky :hover artifacts on touch-only screens while keeping crisp :active feedback. */
+@media (hover: none) {
+  button:hover:not(:active),
+  a:hover:not(:active),
+  [role="button"]:hover:not(:active) {
+    filter: none;
+  }
+}
+
+/*
+ * Directional page transitions for low-frequency Console routes (React <ViewTransition>
+ * with `nav-forward` / `nav-back`, `nav-rise`, and `nav-enter`).
+ * High-frequency Workbench shells intentionally omit page-level ViewTransition for 0ms switches.
  */
 ::view-transition {
   pointer-events: none;
 }
 
-/* React starts a view transition for every navigation. Only the named
-   regions above should move; the browser's default crossfade of the rest of
-   the page would replay a stale frame, such as a mobile drawer that is
-   already closing. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -498,15 +1110,10 @@
     320ms cubic-bezier(0.22, 1, 0.36, 1) both page-slide;
 }
 
-/* Untyped moves within the console (sidebar pages, history): the arriving
-   page rises a little, as the public pages' does (components/landing/
-   public-page.tsx); the old one leaves with the rest of the frame. */
 ::view-transition-new(.nav-rise) {
   animation: 360ms cubic-bezier(0.22, 1, 0.36, 1) both page-rise;
 }
 
-/* Arriving in the console from elsewhere: the whole console fades up into
-   view, a different motion from the moves within it. */
 ::view-transition-new(.nav-enter) {
   animation: 420ms cubic-bezier(0.22, 1, 0.36, 1) both console-enter;
 }
@@ -549,8 +1156,6 @@
   }
 }
 
-/* AA-landingpage's enterprise slide, between the home page and a standalone
-   page (pricing, the docs): all content moves together, a short way. */
 html[data-page-motion] {
   --page-slide: clamp(16px, 2.5vw, 36px);
 }
@@ -604,7 +1209,7 @@ html[data-page-motion="back"]::view-transition-new(root) {
   }
 }
 
-/* See LANGUAGE_PENDING_SCRIPT (optional SSR flash guard). */
+/* Optional SSR language-flash guard. */
 html[data-language-pending] body {
   visibility: hidden;
 }

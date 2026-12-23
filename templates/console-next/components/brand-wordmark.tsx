@@ -1,64 +1,67 @@
 "use client"
 
-import { AGENTS_ANYWHERE_WORDMARK } from "@/components/brand-wordmark-path"
+import type * as React from "react"
+
 import { cn } from "@/lib/utils"
 
-export const DEFAULT_BRAND_NAME = "Agents Anywhere"
-
-const OFFICIAL_WORDMARK_NAMES = new Set([
-  "agents anywhere",
-  "anywhere account",
-  "anywhere 账户",
-  "anywhere auth",
-])
+export const DEFAULT_BRAND_NAME = "Anywhere Studio"
 
 const sizes = {
-  sm: "text-xl",
-  default: "text-2xl",
-  lg: "text-5xl",
+  sm: "text-base",
+  default: "text-lg",
+  lg: "text-2xl",
 }
 
 /**
- * The product's brand mark: "Agents Anywhere" renders from pre-shaped Caveat
- * 500 SVG outlines; any custom `name` falls back to `@fontsource/caveat`
- * script typography (`font-script`).
+ * Product brand wordmark slot.
+ *
+ * Inside Anywhere UI's restrained monochrome shell, the wordmark is the signature anchor that
+ * gives each product its distinct identity. Replace this component (or pass a custom `mark` /
+ * `children`) with your product's bespoke wordmark — custom SVG logotype, symbol + wordmark
+ * lockup, or distinctive lettering designed for crisp `currentColor` rendering on pure black
+ * and pure white canvases.
+ *
+ * Shell invariants guaranteed by this slot:
+ * - Inherits `currentColor` and adapts cleanly across dark and light modes.
+ * - Uses `shrink-0 whitespace-nowrap` and must never be wrapped in `truncate` or `overflow-hidden`.
+ * - Carries zero hover/selected background in sidebars and top bars.
  */
-export function BrandWordmark({
+export function BrandMark({
   size = "default",
   name = DEFAULT_BRAND_NAME,
+  mark,
+  children,
   className,
 }: {
   size?: keyof typeof sizes
   name?: string
+  /** Optional bespoke wordmark element (custom SVG logotype, symbol + wordmark lockup, etc.). */
+  mark?: React.ReactNode
+  /** Equivalent to `mark`; allows passing custom SVG/JSX as children. */
+  children?: React.ReactNode
   className?: string
 }) {
-  if (OFFICIAL_WORDMARK_NAMES.has(name.trim().toLowerCase())) {
-    const { unitsPerEm, top, advance, path } = AGENTS_ANYWHERE_WORDMARK
+  const custom = children ?? mark
+  if (custom) {
     return (
-      <svg
-        role="img"
-        aria-label={name}
-        viewBox={`0 ${-top} ${advance} ${top}`}
-        overflow="visible"
+      <span
+        data-slot="brand-mark"
         className={cn(
-          "inline-block shrink-0 fill-current align-baseline",
+          "inline-flex shrink-0 items-center leading-none text-current whitespace-nowrap select-none",
           sizes[size],
           className
         )}
-        style={{
-          width: `${advance / unitsPerEm}em`,
-          height: `${top / unitsPerEm}em`,
-        }}
       >
-        <path d={path} />
-      </svg>
+        {custom}
+      </span>
     )
   }
 
   return (
     <span
+      data-slot="brand-mark"
       className={cn(
-        "inline-block shrink-0 font-script leading-none font-medium tracking-normal whitespace-nowrap",
+        "inline-flex shrink-0 items-center font-heading leading-none font-semibold tracking-tight text-current whitespace-nowrap select-none",
         sizes[size],
         className
       )}
@@ -67,3 +70,6 @@ export function BrandWordmark({
     </span>
   )
 }
+
+/** Backward-compatible alias for `BrandMark`. */
+export const BrandWordmark = BrandMark

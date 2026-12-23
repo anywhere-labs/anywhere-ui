@@ -1,7 +1,10 @@
 "use client"
 
+import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "@/lib/utils"
+
+const TooltipOptionsContext = React.createContext<{ hideOnWindowsDesktop?: boolean }>({})
 
 function TooltipProvider({
   delay = 0,
@@ -16,8 +19,18 @@ function TooltipProvider({
   )
 }
 
-function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+function Tooltip({
+  hideOnWindowsDesktop = false,
+  ...props
+}: TooltipPrimitive.Root.Props & {
+  /** Suppresses tooltip display under `html[data-desktop-platform="win32"]` so top-bar hints never collide with native window controls. */
+  hideOnWindowsDesktop?: boolean
+}) {
+  return (
+    <TooltipOptionsContext.Provider value={{ hideOnWindowsDesktop }}>
+      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+    </TooltipOptionsContext.Provider>
+  )
 }
 
 function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
@@ -37,6 +50,7 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const { hideOnWindowsDesktop } = React.useContext(TooltipOptionsContext)
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
@@ -48,6 +62,7 @@ function TooltipContent({
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
+          data-win-topbar-hidden={hideOnWindowsDesktop ? "true" : undefined}
           className={cn(
             "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-full data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             className
